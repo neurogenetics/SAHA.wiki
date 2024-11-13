@@ -76,7 +76,7 @@ For those wanting a one-click annotation, quickstart options will output the sum
 
 Note: The SAHA team only recommends using this option for quick data exploration, as users generally yield better results through a more manual annotation approach.
 
-```{r, results='hide',message=FALSE}
+```{r}
 library(SAHA)
 data("ABC_meta")
 data("CB_Markers")# allen brain atlas markers from cerebellum
