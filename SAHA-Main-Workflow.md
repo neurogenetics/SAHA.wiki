@@ -22,18 +22,19 @@ Whether you're capable of running every single-cell package ever released or hav
 
 **Dependencies**
 
-- ComplexHeatmap
-- circlize
-- dplyr
-- methods
-- ggrepel
-- eulerr
-- reshape2
-- corrplot
-- ggpubr
 - ape
-- vegan
+- circlize
+- ComplexHeatmap
+- corrplot
 - dendextend
+- dplyr
+- eulerr
+- ggpubr
+- ggrepel
+- methods
+- reshape2
+- Seurat
+- vegan
 
 **Install development version from github using devtools**
 
@@ -42,6 +43,8 @@ You can install the development version of SAHA like so:
 ```{r, eval=FALSE}
 library(devtools)
 devtools:install_github("neurogenetics/SAHA")
+#Optional download if you are going to use default databases
+devtools:install_github("neurogenetics/SAHAdata")
 ```
 
 *Upon stable release, instructions for CRAN installation will be posted here.*
@@ -64,7 +67,7 @@ However you may also load **both** in the same SAHA object.
 
 **The "Database"**
 
-To aid with your annotation journey, we have added pre-prepared Markers and AvgExp dataframes from each of the regions in the Allen Brain Cell Atlas (mouse only, CITE CITE CITE). We have prepared from objects found on the Allen Brain's website (LINK) as of (DATE).
+To aid with your annotation journey, we have added pre-prepared Markers and AvgExp dataframes from each of the regions in the Allen Brain Cell Atlas (mouse only; [Yao et al., 2023 Nature](https://doi.org/10.1038/s41586-023-06812-z)). We have prepared from objects found on the Allen Brain's website (LINK) as of (DATE).
 
 These are loaded in package data and may be loaded in with data(ROI_Markers) or data(ROI_AvgExp). For a full list of pre-loaded databases please see SAHA WITH ABC vignette.
 
