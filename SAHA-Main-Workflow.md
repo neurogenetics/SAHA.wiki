@@ -3,6 +3,7 @@
 
 - [Installation](#Installation)
 - [Required Files](#required-files)
+- [Test Data](#test-data)
 - [Quickstart](#quickstart)
 - [Vignette](#vignette)
 
@@ -83,13 +84,18 @@ These are loaded in package data and may be loaded in with data({ROI}_Markers) o
 * STR: Striatum
 * TH: Thalamus
 
-However, we (the creators of SAHA) recognize that this may not match your data. You have the freedom to input any similarly-structured dataframes if you'd like to run against a database of your choice. In this way, you may select annotations from a previous study, another online database, or your own DIY database. For more information on how to run custom databases please visit our SAHA WITH CUSTOM DATABASE vignette. (LINK)
+However, we (the creators of SAHA) recognize that this may not match your data. You have the freedom to input any similarly-structured dataframes if you'd like to run against a database of your choice. In this way, you may select annotations from a previous study, another online database, or your own DIY database. For more information on how to run custom databases please visit our [SAHA With Custom Database vignette](https://github.com/neurogenetics/SAHA/wiki/SAHA-with-Custom-Database).
+
+## Test Data
+
+For the purpose of this vignette, we will be using a demo dataset from 10x Genomics: [5k Adult Mouse Brain Nuclei Dataset](https://www.10xgenomics.com/datasets/5k-adult-mouse-brain-nuclei-isolated-with-chromium-nuclei-isolation-kit-3-1-standard). This dataset was processed with Seurat and prepared for SAHA, for more information please refer to our [Preparing a Seurat Object for SAHA](https://github.com/neurogenetics/SAHA/wiki/Preparing-Seurat-Object-for-SAHA).
+
 
 ## Quickstart
 
 For those wanting a one-click annotation, quickstart options will output the summary level results of either Marker-based or Marker-free analysis.
 
-Note: The SAHA team only recommends using this option for quick data exploration, as users generally yield better results through a more manual annotation approach.
+_Note_: The SAHA team only recommends using this option for quick data exploration, as users generally yield better results through a more manual annotation approach.
 
 ```{r}
 library(SAHA)
@@ -97,8 +103,8 @@ data("ABC_meta")
 data("CB_Markers")# allen brain atlas markers from cerebellum
 data("CB_AvgExp")# allen brain atlas avgExp from cerebellum
 meta = ABC_meta
-query_Markers = read.csv("/PATH/2/vignette_cluster_markers_res0.5.csv")
-query_AvgExp = read.csv("/PATH/2/demo_query_AE.csv") 
+query_Markers = read.csv("/PATH/to/test_markers.csv")
+query_AvgExp = read.csv("/PATH/to/test_avgexp.csv") 
 ```
 
 Now that we have loaded our databases and query datasets, we can run a quick version of SAHA. Below is a marker-based analysis. 
