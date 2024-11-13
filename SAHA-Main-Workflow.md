@@ -102,7 +102,7 @@ SAHA(query = query_AvgExp, db = CB_AvgExp,meta = meta, data_type = "AvgExp")
 
 The second type of analysis is a marker-free approach. (insert info here)
 
-## Vignette {#vignette}
+## Vignette
 
 **Create Object**
 
