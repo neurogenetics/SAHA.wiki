@@ -67,9 +67,21 @@ However you may also load **both** in the same SAHA object.
 
 **The "Database"**
 
-To aid with your annotation journey, we have added pre-prepared Markers and AvgExp dataframes from each of the regions in the Allen Brain Cell Atlas (mouse only; [Yao et al., 2023 Nature](https://doi.org/10.1038/s41586-023-06812-z)). We have prepared from objects found on the Allen Brain's website (LINK) as of (DATE).
+To aid with your annotation journey, we have added pre-prepared Markers and AvgExp dataframes from each of the regions in the Allen Brain Cell Atlas (mouse only; [Yao et al., 2023 Nature](https://doi.org/10.1038/s41586-023-06812-z)). We have prepared from objects found on the Allen Brain's [database](https://portal.brain-map.org/atlases-and-data/rnaseq) version current as of *August 12th, 2024*.
 
-These are loaded in package data and may be loaded in with data(ROI_Markers) or data(ROI_AvgExp). For a full list of pre-loaded databases please see SAHA WITH ABC vignette.
+These are loaded in package data and may be loaded in with data({ROI}_Markers) or data({ROI}_AvgExp). Available regions of interest (ROIs) include:
+* CB: Cerebellum
+* CTXsp:Cortical Subplate
+* HPF:Hippocampal Formation
+* HY: Hypothalamus
+* ISOCTX: Isocortex
+* MB: Midbrain
+* MY: Medulla
+* OLF:Olfactory Areas
+* P: Pons
+* PAL:Pallidum
+* STR: Striatum
+* TH: Thalamus
 
 However, we (the creators of SAHA) recognize that this may not match your data. You have the freedom to input any similarly-structured dataframes if you'd like to run against a database of your choice. In this way, you may select annotations from a previous study, another online database, or your own DIY database. For more information on how to run custom databases please visit our SAHA WITH CUSTOM DATABASE vignette. (LINK)
 
