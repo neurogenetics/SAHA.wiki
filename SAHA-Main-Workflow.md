@@ -129,10 +129,8 @@ ann=Create_SAHA_object(query = query_Markers,db = CB_Markers,data_type = "Marker
 ann=Create_SAHA_object(query = query_AvgExp,db = CB_AvgExp,data_type = "AvgExp",existing = ann)
 ann
 ```
-> You have selected to load Query and DB AvgExp data.
-
-> Loaded database contains 32 unique cell types.
-
+> You have selected to load Query and DB AvgExp data. <br>
+> Loaded database contains 32 unique cell types. <br>
 > Loaded query dataset contains 18 unique clusters.
 
 
