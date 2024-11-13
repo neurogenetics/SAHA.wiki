@@ -130,6 +130,12 @@ ann=Create_SAHA_object(query = query_AvgExp,db = CB_AvgExp,data_type = "AvgExp",
 ann
 ```
 
+```
+You have selected to load Query and DB AvgExp data. 
+Loaded database contains 32 unique cell types. 
+Loaded query dataset contains 18 unique clusters.
+```
+
 Your Markers or AvgExp will be stored in ann@query and ann@db without any alteration. If you subset or initialize your markers in a way that doesn't give you deesired results, rerun from this point without creating a new object.
 
 Initialize_markers filters markers from query and database datasets based on specified thresholds. The default vales are p_thresh = 0.05 (p value), FC_thresh = 1.5 (Log base 2 Fold Chance), sens_thresh = 0.25 (Sensitivity), and spec_thresh = 0.75 (Specificity). These values are the suggested cutoff and you should alter them carefully.
