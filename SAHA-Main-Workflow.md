@@ -70,7 +70,7 @@ These are loaded in package data and may be loaded in with data(ROI_Markers) or 
 
 However, we (the creators of SAHA) recognize that this may not match your data. You have the freedom to input any similarly-structured dataframes if you'd like to run against a database of your choice. In this way, you may select annotations from a previous study, another online database, or your own DIY database. For more information on how to run custom databases please visit our SAHA WITH CUSTOM DATABASE vignette. (LINK)
 
-## Quickstart {#quickstart}
+## Quickstart
 
 For those wanting a one-click annotation, quickstart options will output the summary level results of either Marker-based or Marker-free analysis.
 
