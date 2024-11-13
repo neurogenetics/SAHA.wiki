@@ -129,9 +129,21 @@ ann=Create_SAHA_object(query = query_Markers,db = CB_Markers,data_type = "Marker
 ann=Create_SAHA_object(query = query_AvgExp,db = CB_AvgExp,data_type = "AvgExp",existing = ann)
 ann
 ```
+> You have selected to load Query and DB marker data. <br> 
+> Loaded database contains 28 unique cell types. <br>
+> Loaded query dataset contains 17 unique clusters.  <br> 
+
 > You have selected to load Query and DB AvgExp data. <br>
 > Loaded database contains 32 unique cell types. <br>
 > Loaded query dataset contains 18 unique clusters.
+
+> SAHA <br> 
+>   Data Type: Markers & AvgExp <br>
+>   Description: 32285 avgexp query (18 clusters)<br>
+>               32285 avgexp db (28 possible annotations)<br>
+>               18478 query markers (17 clusters)<br>
+>               17615 database markers (28 possible annotations)<br>
+>   Analysis: none
 
 
 Your Markers or AvgExp will be stored in ann@query and ann@db without any alteration. If you subset or initialize your markers in a way that doesn't give you deesired results, rerun from this point without creating a new object.
