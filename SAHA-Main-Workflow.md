@@ -1,7 +1,7 @@
 
 ## Table of Contents
 
-- [Installation](#installation)
+- [Installation](#Installation)
 - [Required Files](#required-files)
 - [Quickstart](#quickstart)
 - [Vignette](#vignette)
@@ -18,7 +18,7 @@ Whether you're capable of running every single-cell package ever released or hav
 - Marker-based: presence of markers in a known database
 - Marker-free: expression of **non-marker genes** in your data
 
-## Installation {#installation}
+## Installation
 
 **Dependencies**
 
