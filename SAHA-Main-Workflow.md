@@ -46,7 +46,7 @@ devtools:install_github("neurogenetics/SAHA")
 
 *Upon stable release, instructions for CRAN installation will be posted here.*
 
-## Required Files {#required-files}
+## Required Files
 
 In order to run SAHA, you may load in the following:
 
