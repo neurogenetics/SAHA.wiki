@@ -135,18 +135,16 @@ data("ABC_meta")
 data("CB_Markers")
 data("CB_AvgExp")
 meta = ABC_meta
-query_Markers = read.csv("/PATH/2/vignette_cluster_markers_res0.5.csv") 
-query_AvgExp = read.csv("/PATH/2/demo_query_AE.csv") 
+query_Markers = read.csv("/{Path To}/test_avgexp.csv") 
+query_AvgExp = read.csv("/{Path To}/test_markers.csv") 
 ```
 
 Once we have loaded in our marker and/or average expression data, we need to create the SAHA object. 
 
-The SAHA object can load this data in any combination, just make sure you set existing = df as shown below when adding in new information. 
+The SAHA object can load this data in any combination, just make sure you set existing = ann as shown below when adding in new information. 
 
 ```{r, results="hide", message=FALSE}
-# Create SAHA object (only markers)
 ann=Create_SAHA_object(query = query_Markers,db = CB_Markers,data_type = "Markers")
-# Creating SAHA object with both markers and avgexp
 ann=Create_SAHA_object(query = query_AvgExp,db = CB_AvgExp,data_type = "AvgExp",existing = ann)
 ann
 ```
@@ -167,9 +165,15 @@ ann
 > &nbsp; Analysis: none
 
 
-Your Markers or AvgExp will be stored in ann@query and ann@db without any alteration. If you subset or initialize your markers in a way that doesn't give you deesired results, rerun from this point without creating a new object.
+Your Markers or AvgExp will be stored in ann@query and ann@db without any alteration. If you subset or initialize your markers in a way that doesn't give you desired results, restart from this point without creating a new object.
 
-Initialize_markers filters markers from query and database datasets based on specified thresholds. The default vales are p_thresh = 0.05 (p value), FC_thresh = 1.5 (Log base 2 Fold Chance), sens_thresh = 0.25 (Sensitivity), and spec_thresh = 0.75 (Specificity). These values are the suggested cutoff and you should alter them carefully.
+Initialize_markers() filters markers from query and database datasets based on specified thresholds. The default values are:
+ - p_thresh <= 0.05 (p value)
+ - FC_thresh >= 1.5 (Log base 2 Fold Chance), 
+ - sens_thresh <= 0.25 (Sensitivity; stored as pct.2)
+ - spec_thresh >= 0.75 (Specificity; stored as pct.1) 
+
+These values are the suggested cutoff and you should alter them carefully.
 
 ```{r}
 #Initialize Markers (suggested cutoffs)
