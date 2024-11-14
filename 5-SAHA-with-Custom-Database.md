@@ -9,6 +9,8 @@
 - [Setup](#setup)
 - [Creating SAHA Object](#creating-saha-object)
 - [Marked-Based Analysis](#analysis)
+- [Study to Study: Combining Markers and AvgExp in Custom](#study-to-study) #coming soon!
+
 
 ## Overview
 
@@ -118,4 +120,13 @@ Investigate_Marker_Based(ann,query_cluster = 6,plot = "stacked")
 Investigate_Marker_Based(ann,query_cluster = 6,plot = "venn",db_cell_type = "Neurons")
 ```
 
-Thank you for using SAHA and if you have any questions, please feel free to refer to our github or via email. The full script is posted below.
+## Study to Study
+
+The same workflow can be followed if you would like to consider the exact annotation of another study to be your "database." The advantage with this approach is that in addition to running "marker-based" you may also run "marker-free." There are elements of this analysis that will be covered in [Multi-SAHA](https://github.com/neurogenetics/SAHA/wiki/6-Multi%E2%80%90SAHA), however a quick demo of how that could work is shown below:
+
+```{r, fig.width=6, fig.height=6}
+```
+
+
+
+Thank you for using SAHA and if you have any questions, please feel free to open an issue on neurogenetics/SAHA.
