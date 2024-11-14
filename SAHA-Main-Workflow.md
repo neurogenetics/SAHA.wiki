@@ -99,6 +99,7 @@ _Note_: The SAHA team only recommends using this option for quick data explorati
 
 ```{r}
 library(SAHA)
+library(SAHAdata)# required if using ABC data
 data("ABC_meta")
 data("CB_Markers")# allen brain atlas markers from cerebellum
 data("CB_AvgExp")# allen brain atlas avgExp from cerebellum
