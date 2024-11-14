@@ -118,4 +118,4 @@ Investigate_Marker_Based(ann,query_cluster = 6,plot = "stacked")
 Investigate_Marker_Based(ann,query_cluster = 6,plot = "venn",db_cell_type = "Neurons")
 ```
 
-Thank you for using SAHA and if you have any questions, please feel free to refer to our github or via email. 
+Thank you for using SAHA and if you have any questions, please feel free to refer to our github or via email. The full script is posted below.
