@@ -3,6 +3,7 @@
 
 - [Required Files](#required-files)
 - [Vignette](#vignette)
+  - [Create Object](#create-object)
 
 </div>
 
@@ -55,7 +56,7 @@ However, we (the creators of SAHA) recognize that this may not match your data. 
 
 ## Vignette
 
-**Create Object**
+### **Create Object**
 
 Start by loading your data. It is advised to have a marker dataset, produced from Seurats FindVariableFeatures(), and an Average Expression dataset, produced from (insert here)
 
