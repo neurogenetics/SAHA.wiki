@@ -1,4 +1,5 @@
-Welcome to the SAHA wiki!
+**Welcome to the SAHA wiki!**
+These pages are meant to help you use SAHA on your own data. _If you have comments/concerns/suggestions, we welcome you to open an_ [issue](https://github.com/neurogenetics/SAHA/issues).
 
 A good place to start: [Installation & Quickstart](https://github.com/neurogenetics/SAHA/wiki/2-Installation-&-Quickstart)
 
