@@ -1,6 +1,6 @@
 Welcome to the SAHA wiki!
 
-A good place to start: [Installation & Quickstart](https://github.com/neurogenetics/SAHA/wiki/Installation-&-Quickstart)
+A good place to start: [Installation & Quickstart](https://github.com/neurogenetics/SAHA/wiki/1-Preparing-Seurat-Object-for-SAHA)
 
 Step-by-step workflow: [SAHA Main Workflow](https://github.com/neurogenetics/SAHA/wiki/SAHA-Main-Workflow)
 
