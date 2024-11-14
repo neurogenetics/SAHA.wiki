@@ -4,6 +4,13 @@
 - [Required Files](#required-files)
 - [Vignette](#vignette)
   - [Create Object](#create-object)
+  - [Initialize Object](#initialize-object)
+  - [Tune Markers](#tune-markers)
+  - [Self Similarity](#self-similarity)
+  - [Marker-based](#marker-based)
+  - [Marker-free](#marker-free)
+  - [Auto and Semi-Auto Annotations](#auto-and-semi-auto-annotations)
+  
 
 </div>
 
@@ -98,6 +105,8 @@ ann
 
 Your Markers or AvgExp will be stored in ann@query and ann@db without any alteration. If you subset or initialize your markers in a way that doesn't give you desired results, restart from this point without creating a new object.
 
+### **Initialize Object**
+
 Initialize_markers() filters markers from query and database datasets based on specified thresholds. The default values are:
  - p_thresh <= 0.05 (p value)
  - FC_thresh >= 1.5 (Log base 2 Fold Chance), 
@@ -123,19 +132,17 @@ Varfeat cannot be calculated from the dataframes input into SAHA alone. These mu
 
 ```{r}
 library(Seurat)
-seurat_obj <- readRDS("/PATH/2/seurat_obj_vignette.rds")
+seurat_obj <- readRDS("/{PATH TO}/seurat_obj_vignette.rds")
 varfeat=VariableFeatures(seurat_obj)
-#Dummy variable features shown below, put in the real one from a Seurat object
-#varfeat=ann@ann1$query[1:10,"gene"]
 ```
 
-Need descritption here from Dom's function talking about the graph showing a subset of the original set of genes based on only the variable features.
+Need description here from Dom's function talking about the graph showing a subset of the original set of genes based on only the variable features.
 
 ```{r, results='hide'}
 Marker_Richness(ann,varfeat = varfeat)
 ```
 
-**Tuning markers**
+### **Tuning markers**
 
 Every single-cell or spatial dataset is unique. You've already made many decisions that affect the quality of your data (e.g., isolation preparation, library creation, normalization/integration across samples). Now, you need to make one more decision: what defines a marker gene. While we can't make this choice for you, we recommend keeping your search space broad (database information) and your query space focused (your data).
 If you do not know where to start, we recommend the following:
@@ -168,7 +175,7 @@ One way to investigate whether or not you made a decision is to investigate what
 ann=Initialize_Markers(ann)
 ```
 
-**Full Self-similarity pipeline**
+### **Self similarity**
 
 Will remove and add vignette upon package release
 
@@ -192,7 +199,7 @@ For markers this similarity can be quantified as "shared markers" (if cluster 1 
 
 You will notice significant disparity in AvgExp correlation in targeted or downsampled datasets. However if whole-transcriptome data is analyzed, it is likely the only correlation for all 20k some genes will only reveal correlation between self (cluster1-cluster1).
 
-**Full Marker-based pipeline**
+### **Marker based**
 
 will remove and add to vignette upon package release
 
@@ -243,7 +250,7 @@ Investigate_Marker_Based(ann,query_cluster = 6,plot = "venn",db_cell_type = "295
 - Venn: for a query cluster & a selected annotation, a venn diagram will show how many markers overlap and print their names in the
 console.
 
-**Full Marker-free pipeline**
+### **Marker free**
 
 Will remove and add to vignette upon package release
 
@@ -293,7 +300,7 @@ Annotation is often described as an "iterative process" involving literature sea
 
 First, if you desire a one-click auto annotation... this option is available but we recommend extreme caution.
 
-**Auto Annotations**
+### **Auto and Semi-Auto Annotations**
 
 ```{r}
 #Auto-annotate!!
@@ -313,8 +320,6 @@ If you chose to run both Marker-based and Marker-free pipelines on your data, yo
 - INCONCLUSIVE - auto annotation yielded no results (see TROUBLESHOOTING for more info)
 - DISAGREEMENT - Marker-based and Marker-free yielded two separate annotations
 - MATCH - Marker-based and Marker-free yielded one best match!
-
-**Semi-Auto Annotations**
 
 SAHA gets it's name from the idea that a user's own eye (or hand) is needed to make some biological decisions. In this promptable function, you will see the results of SAHA on a per-cluster basis and be asked to write in your preferred annotation.
 
