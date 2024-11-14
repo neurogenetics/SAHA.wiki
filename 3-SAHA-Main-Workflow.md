@@ -2,8 +2,6 @@
 ## Table of Contents
 
 - [Required Files](#required-files)
-- [Test Data](#test-data)
-- [Quickstart](#quickstart)
 - [Vignette](#vignette)
 
 </div>
