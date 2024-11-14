@@ -8,7 +8,6 @@
 
 - [Setup](#setup)
 - [Creating SAHA Object](#creating-saha-object)
-- [Investigate Clusters](#investigate)
 - [Marked-Based Analysis](#analysis)
 
 ## Overview
