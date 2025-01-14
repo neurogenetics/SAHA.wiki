@@ -94,23 +94,11 @@ ann
 > Loaded database contains 32 unique cell types. <br>
 > Loaded query dataset contains 18 unique clusters.
 
-> SAHA <br> 
-> &nbsp; Data Type: Markers & AvgExp <br>
-> &nbsp; Description: 32285 avgexp query (18 clusters)<br>
-> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 32285 avgexp db (28 possible annotations)<br>
-> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 18478 query markers (17 clusters)<br>
-> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 17615 database markers (28 possible annotations)<br>
-> &nbsp; Analysis: none
-
 Upon calling `ann` the output should summarize what is currently in the object:
 
-<div style="text-align: center;">
-  <img src="https://github.com/neurogenetics/SAHAdata/blob/main/files/SAHAObject_output.png" 
-       alt="Example summary upon calling SAHA object" 
-       style="max-width: 20%; height: auto;">
-</div>
-
-![Example summary upon calling SAHA object](https://github.com/neurogenetics/SAHAdata/blob/main/files/SAHAObject_output.png)
+<img src="https://github.com/neurogenetics/SAHAdata/blob/main/files/SAHAObject_output.png" 
+     alt="Example summary upon calling SAHA object" 
+     width="617" height="187"> 
   
 Your Markers or AvgExp will be stored in ann@query and ann@db without any alteration. If you subset or initialize your markers in a way that doesn't give you desired results, restart from this point without creating a new object.
 
