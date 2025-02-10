@@ -194,18 +194,29 @@ Will remove and add vignette upon package release
 To some extent, self-similarity has already been determined in your dataset. However, over-interpreting distance in two dimensions (PCA,tSNE, UMAP) is heavily frowned upon for annotation (CITE CITE CITE). Remember that reduced dimensions are just that... reductions. They are randomly signed (+/-) and scaled to your data (-1 and 1 might be just as "far" as -100 and 100 given prior decisions concerning data processing). "Is cluster 1 and cluster 10 similar?", don't take a reduction... look at the **data**.
 
 ```{r, fig.width=8, fig.height=6}
-###self sim
 ann=Initialize_Self_Similiarity(ann,slot = "Markers")
 ann=Create_SelfSimilarity_Viz(ann,slot = "Markers")
 call_SAHA_plots(ann, plot_type = "self-similarity",data_type = "Markers")
-#The size of genes will scale with time this takes
+```
+
+![SAHAObject_output7](https://github.com/user-attachments/assets/2ace5768-92f5-45e4-bbe0-039813c8c8c7)
+
+```{r, fig.width=8, fig.height=6}
 ann=Initialize_Self_Similiarity(ann,slot = "AvgExp")
-#Not so here
 ann=Create_SelfSimilarity_Viz(ann,slot = "AvgExp")
 call_SAHA_plots(ann, plot_type = "self-similarity",data_type = "AvgExp")
+```
+
+![SAHAObject_output8](https://github.com/user-attachments/assets/2ab183ee-093f-441f-86e5-125b0a257768)
+
+```{r, fig.width=8, fig.height=6}
 shared_marker_df=Investigate_Self_Similarity(ann,cluster1 = 1, cluster2 = 10,shared_df = TRUE)
 head(shared_marker_df)
 ```
+
+![SAHAObject_output9](https://github.com/user-attachments/assets/e7ebb2a7-8026-454c-a33e-c50b3055ec09)
+
+
 
 For markers this similarity can be quantified as "shared markers" (if cluster 1 and cluster 10 both contain 200 of the same markers, "shared markers" = 200). For AvgExp a correlation between min-max scaled expression indicate high similarity (cluster1-GeneX = 99th percentile + cluster10-GeneX = 99th percentile == correlated).
 
