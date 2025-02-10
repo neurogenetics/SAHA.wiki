@@ -63,4 +63,4 @@ write.csv(cluster_markers, file = "test_markers.csv", row.names = FALSE)
 saveRDS(seurat_obj, file = "test_seurat_object.rds")
 ```
 
-These files will be used in the SAHA Main Workflow found [here](https://github.com/neurogenetics/SAHA/wiki/3-SAHA-Main-Workflow/#1-create-object).
+The csv files will be used in the SAHA Main Workflow found [here](https://github.com/neurogenetics/SAHA/wiki/3-SAHA-Main-Workflow/#1-create-object) and the RDS file will be used [here](https://github.com/neurogenetics/SAHA/wiki/3-SAHA-Main-Workflow#2-initialize-object).
