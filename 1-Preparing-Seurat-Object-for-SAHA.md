@@ -5,7 +5,7 @@ This vignette uses a publicly available single-cell RNA sequencing data from 10x
 
 - Select "Filtered feature barcode matrix (filtered)"
 
-The following code was used to create the SAHA objects in the Main SAHA Workflow
+The following code was used to create the SAHA objects in the SAHA Main Workflow
 
 ## 1. Load necessary libraries
 ```{r, results ="hide", message=FALSE}
