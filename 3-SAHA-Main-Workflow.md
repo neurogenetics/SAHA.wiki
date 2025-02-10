@@ -66,10 +66,11 @@ However, we (the creators of SAHA) recognize that this may not match your data. 
 
 [🔝 Return to Top](#top)
 
-Start by loading your data. It is advised to have a marker dataset, produced from Seurats FindVariableFeatures(), and an Average Expression dataset, produced from (insert here)
+Start by loading your data. It is advised to have a marker dataset, produced from Seurats FindVariableFeatures(), and an Average Expression dataset, produced from [here](https://github.com/neurogenetics/SAHA/wiki/1-Preparing-Seurat-Object-for-SAHA).
 
 ```{r, results ="hide", message=FALSE}
 library(SAHA)
+library(SAHAdata)
 data("ABC_meta")
 data("CB_Markers")
 data("CB_AvgExp")
@@ -135,7 +136,7 @@ The RDS file used in this vignette can be found [here](https://github.com/neurog
 
 ```{r}
 library(Seurat)
-seurat_obj <- readRDS("/{PATH TO}/MOUSE_saha_vignette_seurat_object.rds")
+seurat_obj <- readRDS("/{PATH TO}/test_seurat_object.rds")
 varfeat=VariableFeatures(seurat_obj)
 ```
 
@@ -183,12 +184,7 @@ One way to investigate whether or not you made a decision is to investigate what
    - Many markers: Indicates your "Cluster-of-interest VS. ALL" calculation yielded many differences
    - Few markers: Indicates your "Cluster-of-interest VS. ALL" calculation yieled not much different from every other cell
    - Low markers in varfeat: Most clustering algorithms require the input of variable features (LINK) so if a cluster's markers do not contain many varfeats your dimensionality reduction and cluster identification it could indicate overclustering & debris- or ambient signals.
-   
-```{r}
-#Initialize Markers (suggested cutoffs)
-ann=Initialize_Markers(ann)
-```
-
+ 
 ### **4. Self Similarity**
 
 [🔝 Return to Top](#top)
