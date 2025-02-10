@@ -230,17 +230,13 @@ You will notice significant disparity in AvgExp correlation in targeted or downs
 **For whole-transcriptome data, Marker-based annotation is recommended.** Over-representation analysis (or enrichment) of markers in each cluster (y-axis) to annotations (x-axis) will reveal which known cell type identities are likely to describe your data.
 
 ```{r, fig.width=8, fig.height=6}
-#Marker-based
 ann=Run_Marker_Based(ann)
-#Need to make sure this works without meta AND facet = F
-#Maybe also be able to choose the facet level...
-#Need to see if we can make facet be proportional in size...
-#needs to work without meta
-#ann=Create_MarkerBased_Viz(ann)
-#in the meantime
-ann=Create_MarkerBased_Viz(ann,meta = meta, facet = TRUE)
+ann=Create_MarkerBased_Viz(ann,meta = meta)
 ann@results$marker_based$dotplot_all
 ```
+<img src="https://github.com/neurogenetics/SAHAdata/blob/main/files/SAHAObject_output11.png" 
+     alt="Example summary upon calling SAHA object" 
+     width="650" height="500"> 
 
 - All enrichments (significant, p < 0.05) and non-significant are plotted by default using the `call_SAHA_plots()` function shown above.
 
@@ -248,15 +244,23 @@ ann@results$marker_based$dotplot_all
 ann@results$marker_based$dotplot_sig
 ```
 
+<img src="https://github.com/neurogenetics/SAHAdata/blob/main/files/SAHAObject_output12.png" 
+     alt="Example summary upon calling SAHA object" 
+     width="600" height="500"> 
+
 - Only significant enrichments are available in `ann@results$marker_based$dotplot_sig`
 
 ```{r, fig.width=8, fig.height=6}
 ann@results$marker_based$dotplot_best
 ```
 
-- Most significant enrichments are available in `ann@results$marker_based$dotplot_best`
+<img src="https://github.com/neurogenetics/SAHAdata/blob/main/files/SAHAObject_output13.png" 
+     alt="Example summary upon calling SAHA object" 
+     width="600" height="500"> 
 
-*If a cluster has no significant enrichmnents please consult the [troubleshooting page](https://github.com/neurogenetics/SAHA/wiki/4-Troubleshooting).
+Most significant enrichments are available in `ann@results$marker_based$dotplot_best`
+
+If a cluster has no significant enrichmnents please consult the [troubleshooting page](https://github.com/neurogenetics/SAHA/wiki/4-Troubleshooting).
 
 Once annotations have been completed you may investigate the enrichment one of two ways:
 
