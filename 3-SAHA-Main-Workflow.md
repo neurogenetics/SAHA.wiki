@@ -175,6 +175,7 @@ ann=Tune_Markers(ann = ann,method = "relative",method_value = 0.75,method_var = 
 By running Tune_Markers() you have lowered the median markers per cluster from 5043 to 100.
 By running Tune_Markers() you have lowered the median markers per cluster from 1174 to 134.
 
+![SAHAObject_output6](https://github.com/user-attachments/assets/7fae35fb-893a-42dd-862a-1ff3e19a5ba6)
 
 One way to investigate whether or not you made a decision is to investigate what we call "diversity" and "richness":
 
@@ -253,7 +254,7 @@ ann@results$marker_based$dotplot_best
 
 - Most significant enrichments are available in `ann@results$marker_based$dotplot_best`
 
-*If a cluster has no significant enrichmnents please consult the troubleshooting page* (LINK).
+*If a cluster has no significant enrichmnents please consult the [troubleshooting page](https://github.com/neurogenetics/SAHA/wiki/4-Troubleshooting).
 
 Once annotations have been completed you may investigate the enrichment one of two ways:
 
@@ -342,7 +343,7 @@ auto
 
 If you chose to run both Marker-based and Marker-free pipelines on your data, you will note that there are several possibilities:
    
-- INCONCLUSIVE - auto annotation yielded no results (see TROUBLESHOOTING for more info)
+- INCONCLUSIVE - auto annotation yielded no results (see [TROUBLESHOOTING](https://github.com/neurogenetics/SAHA/wiki/4-Troubleshooting) for more info)
 - DISAGREEMENT - Marker-based and Marker-free yielded two separate annotations
 - MATCH - Marker-based and Marker-free yielded one best match!
 
