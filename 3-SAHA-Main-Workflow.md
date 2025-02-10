@@ -1,17 +1,16 @@
-
-## Table of Contents
+<a id="top"></a>
+## Table of Contents 
 
 - [Required Files](#required-files)
 - [Vignette](#vignette)
-  - [Create Object](#create-object)
-  - [Initialize Object](#initialize-object)
-  - [Tune Markers](#tune-markers)
-  - [Self Similarity](#self-similarity)
-  - [Marker-based](#marker-based)
-  - [Marker-free](#marker-free)
-  - [Auto and Semi-Auto Annotations](#auto-and-semi-auto-annotations)
+  - [1. Create Object](#1-create-object)
+  - [2. Initialize Object](#2-initialize-object)
+  - [3. Tune Markers](#3-tune-markers)
+  - [4. Self Similarity](#4-self-similarity)
+  - [5. Marker-based](#5-marker-based)
+  - [6. Marker-free](#6-marker-free)
+  - [7. Auto and Semi-Auto Annotations](#7-auto-and-semi-auto-annotations)
   
-
 </div>
 
 SAHA is a user-friendly package that accepts simple meta-data level input, allowing for easy exploration of cell annotation in single-cell and spatial RNA sequencing datasets. Using either marker gene or average expression data frames, users can compare the similarity of their unannotated clusters to **any** annotations found in the literature.
@@ -63,7 +62,9 @@ However, we (the creators of SAHA) recognize that this may not match your data. 
 
 ## Vignette
 
-### **Create Object**
+### **1. Create Object**
+
+[🔝 Back to Top](#top)
 
 Start by loading your data. It is advised to have a marker dataset, produced from Seurats FindVariableFeatures(), and an Average Expression dataset, produced from (insert here)
 
@@ -86,23 +87,17 @@ ann=Create_SAHA_object(query = query_Markers,db = CB_Markers,data_type = "Marker
 ann=Create_SAHA_object(query = query_AvgExp,db = CB_AvgExp,data_type = "AvgExp",existing = ann)
 ann
 ```
-> You have selected to load Query and DB marker data. <br> 
-> Loaded database contains 28 unique cell types. <br>
-> Loaded query dataset contains 17 unique clusters.  <br> 
-
-> You have selected to load Query and DB AvgExp data. <br>
-> Loaded database contains 32 unique cell types. <br>
-> Loaded query dataset contains 18 unique clusters.
-
 Upon calling `ann` the output should summarize what is currently in the object:
 
 <img src="https://github.com/neurogenetics/SAHAdata/blob/main/files/SAHAObject_output.png" 
      alt="Example summary upon calling SAHA object" 
-     width="617" height="187"> 
+     width="1200" height="400"> 
   
 Your Markers or AvgExp will be stored in ann@query and ann@db without any alteration. If you subset or initialize your markers in a way that doesn't give you desired results, restart from this point without creating a new object.
 
-### **Initialize Object**
+### **2. Initialize Object**
+
+[🔝 Back to Top](#top)
 
 Initialize_markers() filters markers from query and database datasets based on specified thresholds. The default values are:
  - p_thresh <= 0.05 (p value)
@@ -139,7 +134,9 @@ Need description here from Dom's function talking about the graph showing a subs
 Marker_Richness(ann,varfeat = varfeat)
 ```
 
-### **Tuning markers**
+### **3. Tune Markers**
+
+[🔝 Back to Top](#top)
 
 Every single-cell or spatial dataset is unique. You've already made many decisions that affect the quality of your data (e.g., isolation preparation, library creation, normalization/integration across samples). Now, you need to make one more decision: what defines a marker gene. While we can't make this choice for you, we recommend keeping your search space broad (database information) and your query space focused (your data).
 If you do not know where to start, we recommend the following:
@@ -172,7 +169,9 @@ One way to investigate whether or not you made a decision is to investigate what
 ann=Initialize_Markers(ann)
 ```
 
-### **Self similarity**
+### **4. Self Similarity**
+
+[🔝 Back to Top](#top)
 
 Will remove and add vignette upon package release
 
@@ -196,7 +195,9 @@ For markers this similarity can be quantified as "shared markers" (if cluster 1 
 
 You will notice significant disparity in AvgExp correlation in targeted or downsampled datasets. However if whole-transcriptome data is analyzed, it is likely the only correlation for all 20k some genes will only reveal correlation between self (cluster1-cluster1).
 
-### **Marker based**
+### **5. Marker-based**
+
+[🔝 Back to Top](#top)
 
 will remove and add to vignette upon package release
 
@@ -247,7 +248,9 @@ Investigate_Marker_Based(ann,query_cluster = 6,plot = "venn",db_cell_type = "295
 - Venn: for a query cluster & a selected annotation, a venn diagram will show how many markers overlap and print their names in the
 console.
 
-### **Marker free**
+### **6. Marker-free**
+
+[🔝 Back to Top](#top)
 
 Will remove and add to vignette upon package release
 
@@ -297,7 +300,9 @@ Annotation is often described as an "iterative process" involving literature sea
 
 First, if you desire a one-click auto annotation... this option is available but we recommend extreme caution.
 
-### **Auto and Semi-Auto Annotations**
+### **7. Auto and Semi-Auto Annotations**
+
+[🔝 Back to Top](#top)
 
 ```{r}
 #Auto-annotate!!
