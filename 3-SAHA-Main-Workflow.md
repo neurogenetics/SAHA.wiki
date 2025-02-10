@@ -108,9 +108,7 @@ These values are the suggested cutoff and you should alter them carefully.
 ```{r}
 ann=Initialize_Markers(ann)
 ```
-<img src="https://github.com/neurogenetics/SAHAdata/blob/main/files/SAHAObject_output2.png" 
-     alt="Example summary upon calling SAHA object" 
-     width="550" height="50"> 
+![SAHAObject_output2](https://github.com/user-attachments/assets/0a28241b-f856-403b-ad6f-8e6a1ba75d93) 
 
 Marker_Richness is used for visualization purposes. (add more here from Dom's version)
 
