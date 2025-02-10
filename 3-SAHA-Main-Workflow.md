@@ -108,9 +108,11 @@ Initialize_markers() filters markers from query and database datasets based on s
 These values are the suggested cutoff and you should alter them carefully.
 
 ```{r}
-#Initialize Markers (suggested cutoffs)
 ann=Initialize_Markers(ann)
 ```
+<img src="https://github.com/neurogenetics/SAHAdata/blob/main/files/SAHAObject_output2.png" 
+     alt="Example summary upon calling SAHA object" 
+     width="550" height="50"> 
 
 Marker_Richness is used for visualization purposes. (add more here from Dom's version)
 
@@ -118,13 +120,26 @@ Marker_Richness is used for visualization purposes. (add more here from Dom's ve
 Marker_Diversity(ann)
 ```
 
+<img src="https://github.com/neurogenetics/SAHAdata/blob/main/files/SAHAObject_output3.png" 
+     alt="Example summary upon calling SAHA object" 
+     width="700" height="500"> 
+
+```{r, fig.width=7, fig.height=7}
+Marker_Richness(ann)
+```
+<img src="https://github.com/neurogenetics/SAHAdata/blob/main/files/SAHAObject_output4.png" 
+     alt="Example summary upon calling SAHA object" 
+     width="600" height="500"> 
+
 We can also filter our SAHA object with a seurat object's most variable features, demonstrated below. 
 
 Varfeat cannot be calculated from the dataframes input into SAHA alone. These must be saved separately from your single cell data object and input as a string of gene names. For demonstration here, we used [10X genomics 5k Adult mouse dataset](https://www.10xgenomics.com/datasets/5k-adult-mouse-brain-nuclei-isolated-with-chromium-nuclei-isolation-kit-3-1-standard). Your varfeat object will likely be either 2000 or 5000 genes.
 
+The RDS file used in this vignette can be found [here](https://github.com/neurogenetics/SAHA/wiki/1-Preparing-Seurat-Object-for-SAHA).
+
 ```{r}
 library(Seurat)
-seurat_obj <- readRDS("/{PATH TO}/seurat_obj_vignette.rds")
+seurat_obj <- readRDS("/{PATH TO}/MOUSE_saha_vignette_seurat_object.rds")
 varfeat=VariableFeatures(seurat_obj)
 ```
 
@@ -133,6 +148,10 @@ Need description here from Dom's function talking about the graph showing a subs
 ```{r, results='hide'}
 Marker_Richness(ann,varfeat = varfeat)
 ```
+
+<img src="https://github.com/neurogenetics/SAHAdata/blob/main/files/SAHAObject_output5.png" 
+     alt="Example summary upon calling SAHA object" 
+     width="600" height="500"> 
 
 ### **3. Tune Markers**
 
@@ -152,6 +171,10 @@ For more information on tuning your markers a separate vignette is being develop
 ann=Tune_Markers(ann = ann,method = "absolute",method_value = 100,method_var = "avg_log2FC",set = "db")
 ann=Tune_Markers(ann = ann,method = "relative",method_value = 0.75,method_var = "avg_log2FC",set = "query")
 ```
+
+By running Tune_Markers() you have lowered the median markers per cluster from 5043 to 100.
+By running Tune_Markers() you have lowered the median markers per cluster from 1174 to 134.
+
 
 One way to investigate whether or not you made a decision is to investigate what we call "diversity" and "richness":
 
