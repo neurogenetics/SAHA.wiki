@@ -267,15 +267,18 @@ Once annotations have been completed you may investigate the enrichment one of t
 ```{r, fig.width=8, fig.height=6}
 Investigate_Marker_Based(ann,query_cluster = 6,plot = "stacked")
 ```
+![SAHAObject_output14](https://github.com/user-attachments/assets/7cf2360d-83e7-4675-9923-9862ad58d80a)
 
-- Stacked Barplot: for a query cluster, dotplot will show how many markers (could) be in each group colored by how many markers are in each
+Stacked Barplot: for a query cluster, dotplot will show how many markers (could) be in each group colored by how many markers are in each
 group.
 
 ```{r, fig.width=8, fig.height=6}
 Investigate_Marker_Based(ann,query_cluster = 6,plot = "venn",db_cell_type = "295 CBN Dmbx1 Gaba")
 ```
 
-- Venn: for a query cluster & a selected annotation, a venn diagram will show how many markers overlap and print their names in the
+![SAHAObject_output15](https://github.com/user-attachments/assets/eaede2eb-f6c4-49ad-94bc-da78a47f4666)
+
+Venn: for a query cluster & a selected annotation, a venn diagram will show how many markers overlap and print their names in the
 console.
 
 ### **6. Marker-free**
