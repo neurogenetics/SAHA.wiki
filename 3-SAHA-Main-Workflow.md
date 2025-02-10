@@ -97,7 +97,7 @@ Your Markers or AvgExp will be stored in ann@query and ann@db without any altera
 
 ### **2. Initialize Object**
 
-[🔝 Back to Top](#top)
+[🔝](#top)
 
 Initialize_markers() filters markers from query and database datasets based on specified thresholds. The default values are:
  - p_thresh <= 0.05 (p value)
@@ -136,7 +136,7 @@ Marker_Richness(ann,varfeat = varfeat)
 
 ### **3. Tune Markers**
 
-[🔝 Back to Top](#top)
+[🔝](#top)
 
 Every single-cell or spatial dataset is unique. You've already made many decisions that affect the quality of your data (e.g., isolation preparation, library creation, normalization/integration across samples). Now, you need to make one more decision: what defines a marker gene. While we can't make this choice for you, we recommend keeping your search space broad (database information) and your query space focused (your data).
 If you do not know where to start, we recommend the following:
@@ -171,7 +171,7 @@ ann=Initialize_Markers(ann)
 
 ### **4. Self Similarity**
 
-[🔝 Back to Top](#top)
+[🔝](#top)
 
 Will remove and add vignette upon package release
 
@@ -197,7 +197,7 @@ You will notice significant disparity in AvgExp correlation in targeted or downs
 
 ### **5. Marker-based**
 
-[🔝 Back to Top](#top)
+[🔝](#top)
 
 will remove and add to vignette upon package release
 
@@ -250,7 +250,7 @@ console.
 
 ### **6. Marker-free**
 
-[🔝 Back to Top](#top)
+[🔝](#top)
 
 Will remove and add to vignette upon package release
 
@@ -302,7 +302,7 @@ First, if you desire a one-click auto annotation... this option is available but
 
 ### **7. Auto and Semi-Auto Annotations**
 
-[🔝 Back to Top](#top)
+[🔝](#top)
 
 ```{r}
 #Auto-annotate!!
