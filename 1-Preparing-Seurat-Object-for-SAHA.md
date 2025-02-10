@@ -1,7 +1,7 @@
 # Purpose: Creating a RDS file for the SAHA Main Workflow
 
 ### Downloading data:
-This vignette uses a publicly available single-cell RNA sequencing data from 10x Genomics. This data set is a 5k adult mouse brain nuclei dataset. The dataset can be downloaded [here](https://www.10xgenomics.com/datasets/5k-adult-mouse-brain-nuclei-isolated-with-chromium-nuclei-isolation-kit-3-1-standard)
+This vignette uses a publicly available single-cell RNA sequencing data from 10x Genomics. This data set is a 5k adult mouse brain nuclei dataset. The dataset can be downloaded [here](https://www.10xgenomics.com/datasets/5k-adult-mouse-brain-nuclei-isolated-with-chromium-nuclei-isolation-kit-3-1-standard).
 
 - Select "Filtered feature barcode matrix (filtered)"
 
@@ -63,4 +63,4 @@ write.csv(cluster_markers, file = "MOUSE_saha_vignette_cluster_markers_res0.5.cs
 saveRDS(seurat_obj, file = "MOUSE_saha_vignette_seurat_object.rds")
 ```
 
-These files will be used in the SAHA Main Workflow found [here](https://github.com/neurogenetics/SAHA/wiki/3-SAHA-Main-Workflow/_edit#1-create-object).
+These files will be used in the SAHA Main Workflow found [here](https://github.com/neurogenetics/SAHA/wiki/3-SAHA-Main-Workflow/#1-create-object).
