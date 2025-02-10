@@ -189,8 +189,6 @@ One way to investigate whether or not you made a decision is to investigate what
 
 [🔝 Return to Top](#top)
 
-Will remove and add vignette upon package release
-
 To some extent, self-similarity has already been determined in your dataset. However, over-interpreting distance in two dimensions (PCA,tSNE, UMAP) is heavily frowned upon for annotation (CITE CITE CITE). Remember that reduced dimensions are just that... reductions. They are randomly signed (+/-) and scaled to your data (-1 and 1 might be just as "far" as -100 and 100 given prior decisions concerning data processing). "Is cluster 1 and cluster 10 similar?", don't take a reduction... look at the **data**.
 
 ```{r, fig.width=8, fig.height=6}
@@ -211,12 +209,15 @@ call_SAHA_plots(ann, plot_type = "self-similarity",data_type = "AvgExp")
 
 ```{r, fig.width=8, fig.height=6}
 shared_marker_df=Investigate_Self_Similarity(ann,cluster1 = 1, cluster2 = 10,shared_df = TRUE)
-head(shared_marker_df)
 ```
 
 ![SAHAObject_output9](https://github.com/user-attachments/assets/e7ebb2a7-8026-454c-a33e-c50b3055ec09)
 
+```{r, fig.width=8, fig.height=6}
+head(shared_marker_df)
+```
 
+![SAHAObject_output10](https://github.com/user-attachments/assets/bf2c9f3e-a60a-4b47-b461-94f578dbe49b)
 
 For markers this similarity can be quantified as "shared markers" (if cluster 1 and cluster 10 both contain 200 of the same markers, "shared markers" = 200). For AvgExp a correlation between min-max scaled expression indicate high similarity (cluster1-GeneX = 99th percentile + cluster10-GeneX = 99th percentile == correlated).
 
@@ -225,8 +226,6 @@ You will notice significant disparity in AvgExp correlation in targeted or downs
 ### **5. Marker-based**
 
 [🔝 Return to Top](#top)
-
-will remove and add to vignette upon package release
 
 **For whole-transcriptome data, Marker-based annotation is recommended.** Over-representation analysis (or enrichment) of markers in each cluster (y-axis) to annotations (x-axis) will reveal which known cell type identities are likely to describe your data.
 
@@ -279,8 +278,6 @@ console.
 
 [🔝 Return to Top](#top)
 
-Will remove and add to vignette upon package release
-
 **For targeted or panel-based data, Marker-based annotation is recommended.** 
 
 Many targeted approaches do not contain enough marker genes to make a clear decision. Given that these assays are sparse (read more HERE), even the inclusion of 1 marker for your cell-type of
@@ -320,9 +317,6 @@ Investigate_MarkerFree(ann = ann,query_cluster = 21,db_cell_type = "327.Oligo.NN
 The top 10 correlated genes (high in query and db) as well as top 10 outliers (only in query OR db) will be automatically labeled on the plot.
 
 **Getting Annotations & SAHA to Seurat**
-
-Will remove and add to vignette upon package release
-
 Annotation is often described as an "iterative process" involving literature search, reading through dozens of spreadsheets, and re-doing several times until the data makes biological sense. While the later point is specific to your study the former two points can be aided by quick visualizations and semi-automated annotation.
 
 First, if you desire a one-click auto annotation... this option is available but we recommend extreme caution.
