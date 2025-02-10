@@ -89,9 +89,7 @@ ann
 ```
 Upon calling `ann` the output should summarize what is currently in the object:
 
-<img src="https://github.com/neurogenetics/SAHAdata/blob/main/files/SAHAObject_output.png" 
-     alt="Example summary upon calling SAHA object" 
-     width="1200" height="400"> 
+![SAHAObject_output](https://github.com/user-attachments/assets/cda4eb71-e3c0-45ff-87af-57bc2f748315)
   
 Your Markers or AvgExp will be stored in ann@query and ann@db without any alteration. If you subset or initialize your markers in a way that doesn't give you desired results, restart from this point without creating a new object.
 
