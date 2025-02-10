@@ -58,9 +58,9 @@ avg_exp_df <- data.frame(avg_exp)
 
 ## 9. Save the processed data
 ```{r, results ="hide", message=FALSE}
-write.csv(avg_exp_df, file = "MOUSE_saha_vignette_avg_expression.csv", row.names = TRUE)
-write.csv(cluster_markers, file = "MOUSE_saha_vignette_cluster_markers_res0.5.csv", row.names = FALSE)
-saveRDS(seurat_obj, file = "MOUSE_saha_vignette_seurat_object.rds")
+write.csv(avg_exp_df, file = "test_avgexp.csv", row.names = TRUE)
+write.csv(cluster_markers, file = "test_markers.csv", row.names = FALSE)
+saveRDS(seurat_obj, file = "test_seurat_object.rds")
 ```
 
 These files will be used in the SAHA Main Workflow found [here](https://github.com/neurogenetics/SAHA/wiki/3-SAHA-Main-Workflow/#1-create-object).
