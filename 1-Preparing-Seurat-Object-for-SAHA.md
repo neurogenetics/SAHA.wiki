@@ -20,6 +20,8 @@ SAHA_input <- Seurat2SAHA(seurat_object, output = "Both")
 
 Within the newly created SAHA_input, you will have data such as `SAHA_input$marker` and `SAHA_input$avgexp`. These inputs can be used in the [SAHA Main Workflow](https://github.com/neurogenetics/SAHA/wiki/3-SAHA-Main-Workflow/#1-create-object).
 
+You will also have `SAHA_input$varfeat` as an input found [here](https://github.com/neurogenetics/SAHA/wiki/3-SAHA-Main-Workflow#2-initialize-object). 
+
 For users who want a more hands-on approach, we have provided a full pipeline below. The following code was used to create the SAHA objects in the SAHA Main Workflow.
 
 ## 1. Load necessary libraries
