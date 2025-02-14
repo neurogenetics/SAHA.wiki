@@ -1,11 +1,26 @@
-# Purpose: Creating a RDS file for the SAHA Main Workflow
+# SAHA Pipeline Input Guide
+
+
 
 ### Downloading data:
 This vignette uses a publicly available single-cell RNA sequencing data from 10x Genomics. This data set is a 5k adult mouse brain nuclei dataset. The dataset can be downloaded [here](https://www.10xgenomics.com/datasets/5k-adult-mouse-brain-nuclei-isolated-with-chromium-nuclei-isolation-kit-3-1-standard).
 
 - Select "Filtered feature barcode matrix (filtered)"
 
-The following code was used to create the SAHA objects in the SAHA Main Workflow
+For users already familiar with processing Seurat objects, and with the object preprocessed (including QC, normalization, and linear reduction), simply run Seurat2SAHA to extract both AverageExpression and FindAllMarkers data. SAHA provides an option to do this automatically, converting all necessary information from your Seurat object into SAHA inputs.
+
+## Seurat2SAHA()
+```{r, results ="hide", message=FALSE}
+SAHA_input <- Seurat2SAHA(seurat_object, output = "Markers")
+SAHA_input <- Seurat2SAHA(seurat_object, output = "AvgExp")
+SAHA_input <- Seurat2SAHA(seurat_object, output = "Both")
+```
+
+*This step is not necessary, just used to automate part of the pipeline.*
+
+Within the newly created SAHA_input, you will have data such as `SAHA_input$marker` and `SAHA_input$avgexp`. These inputs can be used in the [SAHA Main Workflow](https://github.com/neurogenetics/SAHA/wiki/3-SAHA-Main-Workflow/#1-create-object).
+
+For users who want a more hands-on approach, we have provided a full pipeline below. The following code was used to create the SAHA objects in the SAHA Main Workflow.
 
 ## 1. Load necessary libraries
 ```{r, results ="hide", message=FALSE}
