@@ -12,10 +12,15 @@ intro here
   - [6. Marker-free](#6-marker-free)
   - [7. Auto and Semi-Auto Annotations](#7-auto-and-semi-auto-annotations)
 
-- Known Errors
 
-- Unknown Errors
+- Common Errors
+no sig marker-based results
+- low r-sq marker-free
+- missing data for auto-annotate
 
+- Use Cases
+- determing database from a separate study
+- creating database without quantification
 - Template
   
 </div>
