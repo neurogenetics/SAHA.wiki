@@ -1,37 +1,34 @@
 <a id="top"></a>
 
-intro here
+# Trouble Shooting Vignette
+introduction here
 
-## Table of Contents 
-- FAQ
-  - [1. No Significant Marker-based Results](#1-create-object)
-  - [2. Initialize Object](#2-initialize-object)
-  - [3. Tune Markers](#3-tune-markers)
-  - [4. Self Similarity](#4-self-similarity)
-  - [5. Marker-based](#5-marker-based)
-  - [6. Marker-free](#6-marker-free)
-  - [7. Auto and Semi-Auto Annotations](#7-auto-and-semi-auto-annotations)
+## **Table of Contents** 
+- **Frequently Asked Questions**
+  - [1. Fill here]()
+  - [2. Fill here 2]()
+  - [2. Fill here 3]()
+ 
+- **Common Errors**
+  - [1. No Significant Marker-based Results](#1-No-Significant-Marker-based-Results)
+  - [2. Low R-sq Marker-Free](#2-Low-R-sq-Marker-Free)
+  - [3. Missing Data for Auto-annotate](#3-Missing-Data-for-Auto-annotate)
 
-- Common Errors
-  - [1. no sig marker-based results]()
-  - [2. low r-sq marker-free]()
-  - [3. missing data for auto-annotate]()
-
-- Use Cases
-  - determing database from a separate study
-  - creating database without quantification  
+- **Use Cases**
+  - [1. Determing Database from a Separate Study](#4-Determing-Database-from-a-Separate-Study)
+  - [2. Creating Database without Quantification](#5-Creating-Database-without-Quantification)
 </div>
 
 
 
 
-## Trouble Shooting
 
-### **1.  No Significant Marker-based Results**
+
+### **1. No Significant Marker-based Results**
 
 [🔝 Return to Top](#top)
 
-### **2. Initialize Object**
+### **2. Low R-sq Marker-Free**
 
 [🔝 Return to Top](#top)
 
