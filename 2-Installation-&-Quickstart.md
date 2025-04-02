@@ -8,21 +8,11 @@
 
 ## Installation
 
-**Dependencies**
+This package requires the following R packages:
 
-- ape
-- circlize
-- ComplexHeatmap
-- corrplot
-- dendextend
-- dplyr
-- eulerr
-- ggpubr
-- ggrepel
-- methods
-- reshape2
-- Seurat
-- vegan
+ape, circlize, ComplexHeatmap, corrplot, dendextend, dplyr, eulerr, ggh4x, ggpubr, ggrepel, methods, reshape2, Seurat, testthat, and vegan.
+
+All dependencies will be installed automatically with SAHA, but if any fail, you may need to install them manually.
 
 **Install development version from github using devtools**
 
@@ -39,7 +29,7 @@ devtools::install_github("neurogenetics/SAHAdata")
 
 ## Test Data
 
-For the purpose of this vignette, we will be using a demo dataset from 10x Genomics: [5k Adult Mouse Brain Nuclei Dataset](https://www.10xgenomics.com/datasets/5k-adult-mouse-brain-nuclei-isolated-with-chromium-nuclei-isolation-kit-3-1-standard). This dataset was processed with Seurat and prepared for SAHA, for more information please refer to our [Preparing a Seurat Object for SAHA](https://github.com/neurogenetics/SAHA/wiki/Preparing-Seurat-Object-for-SAHA).
+For the purpose of this vignette, we will be using a demo dataset from 10x Genomics: [5k Adult Mouse Brain Nuclei Dataset](https://www.10xgenomics.com/datasets/5k-adult-mouse-brain-nuclei-isolated-with-chromium-nuclei-isolation-kit-3-1-standard). This dataset was processed with Seurat and prepared for SAHA, for more information please refer to our [Preparing a Seurat Object for SAHA](https://github.com/neurogenetics/SAHA/wiki/1-Preparing-Seurat-Object-for-SAHA).
 
 
 ## Quickstart
@@ -50,10 +40,10 @@ _Note_: The SAHA team only recommends using this option for quick data explorati
 
 ```{r}
 library(SAHA)
-library(SAHAdata)# required if using ABC data
+library(SAHAdata) #required if using ABC data
 data("ABC_meta")
-data("CB_Markers")# allen brain atlas markers from cerebellum
-data("CB_AvgExp")# allen brain atlas avgExp from cerebellum
+data("CB_Markers") #allen brain atlas markers from cerebellum
+data("CB_AvgExp") #allen brain atlas avgExp from cerebellum
 meta = ABC_meta
 query_Markers = read.csv("/PATH/to/test_markers.csv")
 query_AvgExp = read.csv("/PATH/to/test_avgexp.csv") 
