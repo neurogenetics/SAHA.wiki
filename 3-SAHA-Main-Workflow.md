@@ -75,8 +75,8 @@ data("ABC_meta")
 data("CB_Markers")
 data("CB_AvgExp")
 meta = ABC_meta
-query_Markers = read.csv("/{Path To}/test_avgexp.csv") 
-query_AvgExp = read.csv("/{Path To}/test_markers.csv") 
+query_Markers = read.csv("/{Path To}/test_markers.csv") 
+query_AvgExp = read.csv("/{Path To}/test_avgexp.csv") 
 ```
 
 Once we have loaded in our marker and/or average expression data, we need to create the SAHA object. 
