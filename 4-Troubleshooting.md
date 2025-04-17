@@ -15,42 +15,33 @@ introduction here
   - [3. Missing Data for Auto-annotate](#3-Missing-Data-for-Auto-annotate)
 
 - **Use Cases**
-  - [1. Determing Database from a Separate Study](#4-Determing-Database-from-a-Separate-Study)
-  - [2. Creating Database without Quantification](#5-Creating-Database-without-Quantification)
+  - [1. Determing database from a Separate Study](#4-Determing-Database-from-a-Separate-Study)
+  - [2. Creating database without Quantification](#5-Creating-Database-without-Quantification)
+  - [3. Query homogeneous cell type against a Diverse Database ](#6-placeholder)
 </div>
 
 
 
 
-
-
-### **1. No Significant Marker-based Results**
+### **1. No significant Marker-based results**
 
 [🔝 Return to Top](#top)
-
 ### **2. Low R-sq Marker-Free**
 
 [🔝 Return to Top](#top)
-
-### **3. Tune Markers**
-
-[🔝  Return to Top](#top)
- 
-### **4. Self Similarity**
+### **3. Missing data for auto annotate**
 
 [🔝 Return to Top](#top)
-
-### **5. Marker-based**
-
-[🔝 Return to Top](#top)
-
-### **6. Marker-free**
+### **4. Determing Database from a Separate Study**
 
 [🔝 Return to Top](#top)
-
-### **7. Auto and Semi-Auto Annotations**
+### **5. Missing data for auto annotate**
 
 [🔝 Return to Top](#top)
+### **6. Missing data for auto annotate**
+
+[🔝 Return to Top](#top)
+### **7. Missing data for auto annotate**
 
 </div>
 
