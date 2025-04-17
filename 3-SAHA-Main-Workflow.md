@@ -10,6 +10,7 @@
   - [5. Marker-based](#5-marker-based)
   - [6. Marker-free](#6-marker-free)
   - [7. Auto and Semi-Auto Annotations](#7-auto-and-semi-auto-annotations)
+  - [8. Parameters](#8-Parameters)
   
 </div>
 
@@ -71,10 +72,12 @@ Start by loading your data. It is advised to have a marker dataset, produced fro
 ```{r, results ="hide", message=FALSE}
 library(SAHA)
 library(SAHAdata)
+library(Seurat)
 data("ABC_meta")
-data("CB_Markers")
-data("CB_AvgExp")
+data("ISOCTX_Markers")
+data("ISOCTX_AvgExp")
 meta = ABC_meta
+seurat_obj <- readRDS("/{Path To}/test_seurat_object.rds")
 query_Markers = read.csv("/{Path To}/test_markers.csv") 
 query_AvgExp = read.csv("/{Path To}/test_avgexp.csv") 
 ```
@@ -90,7 +93,7 @@ ann
 ```
 Upon calling `ann` the output should summarize what is currently in the object:
 
-![SAHAObject_output](https://github.com/user-attachments/assets/cda4eb71-e3c0-45ff-87af-57bc2f748315)
+![image](https://github.com/user-attachments/assets/5fb64592-ab8f-478b-a668-9c0e63c27d47)
   
 Your Markers or AvgExp will be stored in ann@query and ann@db without any alteration. If you subset or initialize your markers in a way that doesn't give you desired results, restart from this point without creating a new object.
 
@@ -109,7 +112,7 @@ These values are the suggested cutoff and you should alter them carefully.
 ```{r}
 ann=Initialize_Markers(ann)
 ```
-![SAHAObject_output2](https://github.com/user-attachments/assets/0a28241b-f856-403b-ad6f-8e6a1ba75d93) 
+![image](https://github.com/user-attachments/assets/c742894d-1387-4c26-bafd-1e0a4beb77a9)
 
 Marker_Richness is used for visualization purposes. (add more here from Dom's version)
 
@@ -135,8 +138,6 @@ Varfeat cannot be calculated from the dataframes input into SAHA alone. These mu
 The RDS file used in this vignette can be found [here](https://github.com/neurogenetics/SAHA/wiki/1-Preparing-Seurat-Object-for-SAHA).
 
 ```{r}
-library(Seurat)
-seurat_obj <- readRDS("/{PATH TO}/test_seurat_object.rds")
 varfeat=VariableFeatures(seurat_obj)
 ```
 
@@ -172,7 +173,7 @@ ann=Tune_Markers(ann = ann,method = "relative",method_value = 0.75,method_var = 
 By running Tune_Markers() you have lowered the median markers per cluster from 5043 to 100.
 By running Tune_Markers() you have lowered the median markers per cluster from 1174 to 134.
 
-![SAHAObject_output6](https://github.com/user-attachments/assets/7fae35fb-893a-42dd-862a-1ff3e19a5ba6)
+![image](https://github.com/user-attachments/assets/49689ec9-bdb4-42e8-8800-f52e5b13ac12)
 
 One way to investigate whether or not you made a decision is to investigate what we call "diversity" and "richness":
 
@@ -234,9 +235,7 @@ ann=Run_Marker_Based(ann)
 ann=Create_MarkerBased_Viz(ann,meta = meta)
 ann@results$marker_based$dotplot_all
 ```
-<img src="https://github.com/neurogenetics/SAHAdata/blob/main/files/SAHAObject_output11.png" 
-     alt="Example summary upon calling SAHA object" 
-     width="650" height="500"> 
+![image](https://github.com/user-attachments/assets/983dffd7-36f0-4a09-a553-9e4e2f41e0a4)
 
 - All enrichments (significant, p < 0.05) and non-significant are plotted by default using the `call_SAHA_plots()` function shown above.
 
@@ -244,9 +243,7 @@ ann@results$marker_based$dotplot_all
 ann@results$marker_based$dotplot_sig
 ```
 
-<img src="https://github.com/neurogenetics/SAHAdata/blob/main/files/SAHAObject_output12.png" 
-     alt="Example summary upon calling SAHA object" 
-     width="600" height="500"> 
+![image](https://github.com/user-attachments/assets/63f22db0-3471-413b-8bec-f9c45b56e4e7)
 
 - Only significant enrichments are available in `ann@results$marker_based$dotplot_sig`
 
@@ -254,9 +251,7 @@ ann@results$marker_based$dotplot_sig
 ann@results$marker_based$dotplot_best
 ```
 
-<img src="https://github.com/neurogenetics/SAHAdata/blob/main/files/SAHAObject_output13.png" 
-     alt="Example summary upon calling SAHA object" 
-     width="600" height="500"> 
+![image](https://github.com/user-attachments/assets/723d232c-17fb-4cab-8c7c-1c1bbb96d7f1)
 
 Most significant enrichments are available in `ann@results$marker_based$dotplot_best`
 
@@ -265,23 +260,23 @@ If a cluster has no significant enrichmnents please consult the [troubleshooting
 Once annotations have been completed you may investigate the enrichment one of two ways:
 
 ```{r, fig.width=8, fig.height=6}
-Investigate_Marker_Based(ann,query_cluster = 6,plot = "stacked")
+Investigate_Marker_Based(ann,query_cluster = 0,plot = "stacked")
 ```
-![SAHAObject_output14](https://github.com/user-attachments/assets/7cf2360d-83e7-4675-9923-9862ad58d80a)
+![image](https://github.com/user-attachments/assets/8c5fa15b-8265-4064-8fb7-a78146a9669d)
 
 Stacked Barplot: for a query cluster, dotplot will show how many markers (could) be in each group colored by how many markers are in each
 group.
 
 ```{r, fig.width=8, fig.height=6}
-Investigate_Marker_Based(ann,query_cluster = 6,plot = "venn",db_cell_type = "295 CBN Dmbx1 Gaba")
+Investigate_Marker_Based(ann,query_cluster = 0,plot = "venn", db_cell_type = "327 Oligo NN")
 ```
 
-![SAHAObject_output15](https://github.com/user-attachments/assets/eaede2eb-f6c4-49ad-94bc-da78a47f4666)
+![image](https://github.com/user-attachments/assets/ca6cfd4d-eaa7-4043-afe5-0e117b499687)
 
 Venn: for a query cluster & a selected annotation, a venn diagram will show how many markers overlap and print their names in the
 console.
 
-![SAHAObject_output16](https://github.com/user-attachments/assets/520caadc-80f7-4184-be7e-2bdeb868fe91)
+![image](https://github.com/user-attachments/assets/220bdc26-09d7-4e28-bd97-1d8004af88eb)
 
 ### **6. Marker-free**
 
@@ -299,14 +294,12 @@ see the Data Preparation page (LINK).
 ```{r, fig.width=8, fig.height=6}
 ann=Initialize_MarkerFree(ann = ann)
 ann=Downsample(ann)
-#> Downsampled query and database contain 21665 genes.
 ann=NormalizeDS(ann,assay_query = "RNA")
-#This one does not
 ann=CorrelateDS(ann)
-ann=Create_MarkerFree_Viz(ann,facet = TRUE,meta = meta, ABC = TRUE, chemistry = "10Xv3")
-
+ann=Create_MarkerFree_Viz(ann,meta = meta)
 call_SAHA_plots(ann, plot_type = "Marker-free",data_type = "AvgExp")
 ```
+![image](https://github.com/user-attachments/assets/95cb2fce-bdf8-4273-bcd8-f0d99771f2da)
 
 Additioanlly we have included options for any object to be downsampled to a set gene list. If one assay is whole-transcriptome, but the other is panel based the Downsampling will happen automatically. However, if you wish to annotated based on a specific set of genes you may include a custom_ds argument.
 
@@ -314,14 +307,14 @@ Additioanlly we have included options for any object to be downsampled to a set 
 downsample_list = c("GeneX", "GeneY","GeneZ")
 ann=Downsample(ann,custom_ds=downsample_list)
 ```
-
 This option will alter your results, but can be particularly powerful if there are genes in a panel that you do not expect to contribute to cell identity (e.g. a 1000 gene panel with 500 genes expressed normally and 500 genes only expressed in a disease condition). In this example we would recommend removing the genes you want to test and only keep genes you expect to be in both your dataset and a normal wildtype condition.
 
 You have the option to visualize a scatterplot of all downsampled genes in a cluster of interest vs an annotated cell type in the database.
 
 ```{r, fig.width=8, fig.height=6}
-Investigate_MarkerFree(ann = ann,query_cluster = 21,db_cell_type = "327.Oligo.NN")
+Investigate_MarkerFree(ann = ann,query_cluster = 0,db_cell_type = "327.Oligo.NN")
 ```
+![image](https://github.com/user-attachments/assets/a44c1c1c-eae9-492e-836b-635f6fbde31d)
 
 The top 10 correlated genes (high in query and db) as well as top 10 outliers (only in query OR db) will be automatically labeled on the plot.
 
@@ -334,20 +327,7 @@ First, if you desire a one-click auto annotation... this option is available but
 
 [🔝 Return to Top](#top)
 
-```{r}
-#Auto-annotate!!
-#needs to return all query REGARDLESS OF BEST MATCH (especially for Markers)
-auto=AutoAnnotate(ann,data_type = "Markers")
-auto
-auto=AutoAnnotate(ann,data_type = "AvgExp")
-auto
-#Need a better way to give consensus... like "close" consensus...
-#error here if there is not both ann results!!
-#auto=AutoAnnotate(ann,data_type = "Both")
-#auto
-```
-
-If you chose to run both Marker-based and Marker-free pipelines on your data, you will note that there are several possibilities:
+If you chose to run both Marker-based and Marker-free automatic annotation on your data, you will note that there are several possibilities:
    
 - INCONCLUSIVE - auto annotation yielded no results (see [TROUBLESHOOTING](https://github.com/neurogenetics/SAHA/wiki/4-Troubleshooting) for more info)
 - DISAGREEMENT - Marker-based and Marker-free yielded two separate annotations
@@ -359,16 +339,48 @@ Please note - you do not have to choose the name on the screen. If a neuron clus
 
 "GABA", "Inhibitory Neuron", "Unknown", or any name you'd like.
 
+```{r}
+auto=AutoAnnotate(ann,data_type = "Markers")
+auto
+```
 
+![image](https://github.com/user-attachments/assets/3da0c11d-b8e9-4824-a945-417906bab6a3)
+
+
+```{r}
+auto=AutoAnnotate(ann,data_type = "AvgExp")
+auto
+```
+
+![image](https://github.com/user-attachments/assets/548cdddb-2ac6-4f46-99ab-a8f4aa89f1b8)
+
+
+```{r}
+auto=AutoAnnotate(ann,data_type = "Both")
+auto
+```
+
+![image](https://github.com/user-attachments/assets/999c620b-7a16-4f9e-bebd-770d7ebc7df8)
+
+bugged as of 4/17
 ```{r, eval=FALSE}
 semi_auto=SemiAutoAnnotate(ann,data_type = "Both", refine = auto)
 ```
 
-<div style="text-align: center;">
-<video width="600" controls>
-  <source src="C:/Users/rmustak/OneDrive - Indiana University/Mustaklem_Richard/Presentations/SAHA/SAHA_Files/Screen Recording 2024-09-16 101018.mp4" type="video/mp4">
-  Your browser does not support the video tag.
-</video>
+https://github.com/user-attachments/assets/f17f9b80-0723-469e-b9b9-4ec63356ff71
+
+[🔝 Return to Top](#top)
+### **8. Parameters**
+If you are interested in obtaining the parameters used during your SAHA analysis, run the following code at any point to obtain the used parameters. 
+
+```{r, eval=FALSE}
+ann <- Summarize_Params(ann)  # Run the function
+ann@params$summary
+```
+
+![image](https://github.com/user-attachments/assets/76e8bdd2-2728-420a-b0cb-b0be10b42fad)
+
+
 </div>
 
 
