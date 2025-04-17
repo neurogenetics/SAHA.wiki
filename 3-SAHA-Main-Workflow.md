@@ -44,9 +44,9 @@ However you may also load **both** in the same SAHA object.
 
 **The "Database"**
 
-To aid with your annotation journey, we have added pre-prepared Markers and AvgExp dataframes from each of the regions in the Allen Brain Cell Atlas (mouse only; [Yao et al., 2023 Nature](https://doi.org/10.1038/s41586-023-06812-z)). We have prepared from objects found on the Allen Brain's [database](https://portal.brain-map.org/atlases-and-data/rnaseq) version current as of *August 12th, 2024*.
+To aid with your annotation journey, we have added pre-prepared Markers and AvgExp dataframes from each of the regions in the Allen Brain Cell Atlas (mouse only; [Yao et al., 2023 Nature](https://doi.org/10.1038/s41586-023-06812-z)). The prepared datasets were found on the Allen Brain's [database](https://portal.brain-map.org/atlases-and-data/rnaseq) version current as of *August 12th, 2024*.
 
-These are loaded in package data and may be loaded in with data({ROI}_Markers) or data({ROI}_AvgExp). Available regions of interest (ROIs) include:
+This data is stored in package `SAHAdata` and may be loaded in with data({ROI}_Markers) or data({ROI}_AvgExp). Available regions of interest (ROIs) include:
 * CB: Cerebellum
 * CTXsp:Cortical Subplate
 * HPF:Hippocampal Formation
@@ -69,7 +69,7 @@ However, we (the creators of SAHA) recognize that this may not match your data. 
 
 [🔝 Return to Top](#top)
 
-Start by loading your data. It is advised to have a marker dataset, produced from Seurats FindVariableFeatures(), and an Average Expression dataset, produced from [here](https://github.com/neurogenetics/SAHA/wiki/1-Preparing-Seurat-Object-for-SAHA).
+Start by loading your data. It is advised to have a marker dataset produced from Seurats FindVariableFeatures() and an Average Expression dataset produced from Seurats AverageExpression(). A quick guide can be found [here](https://github.com/neurogenetics/SAHA/wiki/1-Preparing-Seurat-Object-for-SAHA).
 
 ```{r, results ="hide", message=FALSE}
 library(SAHA)
@@ -86,7 +86,7 @@ query_AvgExp = read.csv("/{Path To}/test_avgexp.csv")
 
 Once we have loaded in our marker and/or average expression data, we need to create the SAHA object. 
 
-The SAHA object can load this data in any combination, just make sure you set existing = ann as shown below when adding in new information. 
+The SAHA object can load this data in any order, just make sure you set `existing = ann` as shown below when adding in new information. 
 
 ```{r, results="hide", message=FALSE}
 ann=Create_SAHA_object(query = query_Markers,db = CB_Markers,data_type = "Markers")
