@@ -11,8 +11,8 @@
   - [6. Marker-free](#6-marker-free)
   - [7. Auto and Semi-Auto Annotations](#7-auto-and-semi-auto-annotations)
   - [8. Parameters](#8-Parameters)
-  - [9. Html Report](#9-placeholdername)
-  - [10. Exporting Annotations](#10-placeholdername)
+  - [9. Html Report](#9-html-report)
+  - [10. Exporting Annotations](#10-exporting-annotations)
   
 </div>
 
@@ -391,10 +391,10 @@ ann@params$summary
 ![image](https://github.com/user-attachments/assets/76e8bdd2-2728-420a-b0cb-b0be10b42fad)
 
 [🔝 Return to Top](#top)
-### **9. Placeholdername***
+### **9. Html Report**
 
 [🔝 Return to Top](#top)
-### **10. Placeholdername***
+### **10. Exporting Annotations**
 </div>
 
 
