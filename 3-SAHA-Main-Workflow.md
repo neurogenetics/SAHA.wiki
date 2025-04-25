@@ -1,5 +1,8 @@
 <a id="top"></a>
-## Table of Contents 
+</div>
+
+<details open>
+  <summary><strong>Table of Contents</strong></summary>
 
 - [Required Files](#required-files)
 - [Vignette](#vignette)
@@ -10,11 +13,12 @@
   - [5. Marker-based](#5-marker-based)
   - [6. Marker-free](#6-marker-free)
   - [7. Auto and Semi-Auto Annotations](#7-auto-and-semi-auto-annotations)
-  - [8. Parameters](#8-Parameters)
+  - [8. Parameters](#8-parameters)
   - [9. Html Report](#9-html-report)
   - [10. Exporting Annotations](#10-exporting-annotations)
-  
-</div>
+
+</details>
+
 
 SAHA is a user-friendly package that accepts simple meta-data level input, allowing for easy exploration of cell annotation in single-cell and spatial RNA sequencing datasets. Using either marker gene or average expression data frames, users can compare the similarity of their unannotated clusters to **any** annotations found in the literature.
 
@@ -410,8 +414,10 @@ semi_auto
 https://github.com/user-attachments/assets/4d9559ed-822d-467a-a142-1824bd7bf96a
 
 
-[🔝 Return to Top](#top)
+
 ### **8. Parameters**
+[🔝 Return to Top](#top)
+
 If you are interested in obtaining the parameters used during your SAHA analysis, run the following code at any point to obtain the used parameters. 
 
 ```{r, eval=FALSE}
@@ -421,11 +427,12 @@ ann@params$summary
 
 ![image](https://github.com/user-attachments/assets/76e8bdd2-2728-420a-b0cb-b0be10b42fad)
 
-[🔝 Return to Top](#top)
-### **9. Html Report**
 
+### **9. Html Report**
 [🔝 Return to Top](#top)
+
 ### **10. Exporting Annotations**
+[🔝 Return to Top](#top)
 </div>
 
 
