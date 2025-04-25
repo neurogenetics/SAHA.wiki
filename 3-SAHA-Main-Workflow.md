@@ -356,6 +356,10 @@ auto
 
 ![image](https://github.com/user-attachments/assets/3da0c11d-b8e9-4824-a945-417906bab6a3)
 
+The example shown above is using markers as the annotation method. This is particularly useful if you have a marker-based query and dataset to compare with one another. 
+ 
+- Prop = Proportion of Marker overlap 
+- Pvalue = Fisher's exact FDR corrected 
 
 ```{r}
 auto=AutoAnnotate(ann,data_type = "AvgExp")
@@ -364,6 +368,9 @@ auto
 
 ![image](https://github.com/user-attachments/assets/548cdddb-2ac6-4f46-99ab-a8f4aa89f1b8)
 
+The example shown above is using Average Expression as the annotation method. This is particularly useful if you don't have statistical marker-based queries or datasets to draw your comparisons. 
+
+- best_match.1 = Pearson's correlation coefficient (in this example its pearson's, however there are other options available!)
 
 ```{r}
 auto=AutoAnnotate(ann,data_type = "Both")
@@ -372,12 +379,21 @@ auto
 
 ![image](https://github.com/user-attachments/assets/999c620b-7a16-4f9e-bebd-770d7ebc7df8)
 
-bugged as of 4/17
+```{r, eval=FALSE}
+semi_auto=SemiAutoAnnotate(ann,data_type = "Both")
+semi_auto=SemiAutoAnnotate(ann,data_type = "Both", existing = semi_auto)
+semi_auto
+```
+Please view the videos for an example on how to use SemiAutoAnnotate()
+
+https://github.com/user-attachments/assets/c8f4abe0-80a4-4610-ace3-a6ab19581c85
+
+
+For users who want an even quicker way to annotate their dataset, please use refine = auto. Make sure you have your auto variable and semi_auto are using the same data_type! As a reminder, your options are `Markers`, `AvgExp`, and `Both`. 
+
 ```{r, eval=FALSE}
 semi_auto=SemiAutoAnnotate(ann,data_type = "Both", refine = auto)
 ```
-
-https://github.com/user-attachments/assets/f17f9b80-0723-469e-b9b9-4ec63356ff71
 
 [🔝 Return to Top](#top)
 ### **8. Parameters**
