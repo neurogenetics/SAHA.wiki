@@ -380,7 +380,8 @@ auto
 ![image](https://github.com/user-attachments/assets/999c620b-7a16-4f9e-bebd-770d7ebc7df8)
 
 ```{r, eval=FALSE}
-semi_auto=SemiAutoAnnotate(ann,data_type = "Both")
+auto=AutoAnnotate(ann,data_type = "Both") 
+semi_auto=SemiAutoAnnotate(ann,data_type = "Both") # data_type must match with AutoAnnotate
 semi_auto=SemiAutoAnnotate(ann,data_type = "Both", existing = semi_auto)
 semi_auto
 ```
@@ -392,8 +393,14 @@ https://github.com/user-attachments/assets/c8f4abe0-80a4-4610-ace3-a6ab19581c85
 For users who want an even quicker way to annotate their dataset, please use refine = auto. Make sure you have your auto variable and semi_auto are using the same data_type! As a reminder, your options are `Markers`, `AvgExp`, and `Both`. 
 
 ```{r, eval=FALSE}
+auto=AutoAnnotate(ann,data_type = "Both")
+auto
 semi_auto=SemiAutoAnnotate(ann,data_type = "Both", refine = auto)
+semi_auto
 ```
+
+https://github.com/user-attachments/assets/4d9559ed-822d-467a-a142-1824bd7bf96a
+
 
 [🔝 Return to Top](#top)
 ### **8. Parameters**
