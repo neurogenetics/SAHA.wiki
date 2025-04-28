@@ -329,6 +329,7 @@ Investigate_MarkerFree(ann = ann,query_cluster = 0,db_cell_type = "327.Oligo.NN"
 
 
 Your data may look similar visually but you can always check the datasets before and after downsampling. Below are some before and after values within the heatmap. 
+
 ![image](https://github.com/user-attachments/assets/2080d4a2-74ad-4ac3-90f3-e9e7f65a5472)
 
 
