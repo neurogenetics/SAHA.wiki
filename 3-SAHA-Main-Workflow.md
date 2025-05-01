@@ -73,7 +73,7 @@ However, we (the creators of SAHA) recognize that this may not match your data. 
 
 [🔝 Return to Top](#top)
 
-Start by loading your data. It is advised to have a marker dataset produced from Seurats FindVariableFeatures() and an Average Expression dataset produced from Seurats AverageExpression(). A quick guide can be found [here](https://github.com/neurogenetics/SAHA/wiki/1-Preparing-Seurat-Object-for-SAHA).
+Start by loading your data. It is advised to have a marker dataset produced from Seurat's FindMarkers() and an Average Expression dataset produced from Seurat's AverageExpression(). A quick guide can be found [here](https://github.com/neurogenetics/SAHA/wiki/1-Preparing-Seurat-Object-for-SAHA).
 
 ```{r, results ="hide", message=FALSE}
 library(SAHA)
