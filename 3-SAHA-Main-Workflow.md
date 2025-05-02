@@ -402,6 +402,7 @@ Please view the videos for an example on how to use SemiAutoAnnotate()
 
 https://github.com/user-attachments/assets/c8f4abe0-80a4-4610-ace3-a6ab19581c85
 
+![image](https://github.com/user-attachments/assets/d357eca0-88ed-4a6c-94ae-e13fedf4a29b)
 
 For users who want an even quicker way to annotate their dataset, please use refine = auto. Make sure you have your auto variable and semi_auto are using the same data_type! As a reminder, your options are `Markers`, `AvgExp`, and `Both`. 
 
@@ -411,9 +412,6 @@ auto
 semi_auto=SemiAutoAnnotate(ann,data_type = "Both", refine = auto)
 semi_auto
 ```
-
-https://github.com/user-attachments/assets/4d9559ed-822d-467a-a142-1824bd7bf96a
-
 
 
 ### **8. Parameters**
