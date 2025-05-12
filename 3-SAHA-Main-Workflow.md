@@ -109,7 +109,7 @@ Your Markers or AvgExp will be stored in ann@query and ann@db without any altera
 
 Initialize_markers() filters markers from query and database datasets based on specified thresholds. The default values are:
  - p_thresh <= 0.05 (p value)
- - FC_thresh >= 1.5 (Log base 2 Fold Chance), 
+ - FC_thresh >= 1.5 (Log base 2 Fold Change), 
  - sens_thresh <= 0.25 (Sensitivity; stored as pct.2)
  - spec_thresh >= 0.75 (Specificity; stored as pct.1) 
 
