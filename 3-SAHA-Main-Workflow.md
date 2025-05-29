@@ -93,8 +93,8 @@ Once we have loaded in our marker and/or average expression data, we need to cre
 The SAHA object can load this data in any order, just make sure you set `existing = ann` as shown below when adding in new information. 
 
 ```{r, results="hide", message=FALSE}
-ann=Create_SAHA_object(query = query_Markers,db = CB_Markers,data_type = "Markers")
-ann=Create_SAHA_object(query = query_AvgExp,db = CB_AvgExp,data_type = "AvgExp",existing = ann)
+ann=Create_SAHA_object(query = query_Markers,db = ISOCTX_Markers,data_type = "Markers")
+ann=Create_SAHA_object(query = query_AvgExp,db = ISOCTX_AvgExp,data_type = "AvgExp",existing = ann)
 ann
 ```
 Upon calling `ann` the output should summarize what is currently in the object:
