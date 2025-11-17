@@ -1,11 +1,13 @@
 **Welcome to the SAHA wiki!**
 These pages are meant to help you use SAHA on your own data. _If you have comments/concerns/suggestions, we welcome you to open an_ [issue](https://github.com/neurogenetics/SAHA/issues).
 
-A good place to start: [Installation & Quickstart](https://github.com/neurogenetics/SAHA/wiki/2-Installation-&-Quickstart)
+A good place to start:[Seurat to SAHA](https://github.com/neurogenetics/SAHA/wiki/Preparing-Seurat-Object-for-SAHA)
+
+Quick SAHA pipeline:  [Installation & Quickstart](https://github.com/neurogenetics/SAHA/wiki/2-Installation-&-Quickstart)
 
 Step-by-step workflow: [SAHA Main Workflow](https://github.com/neurogenetics/SAHA/wiki/3-SAHA-Main-Workflow)
 
-Preparing data for SAHA: [Seurat to SAHA](https://github.com/neurogenetics/SAHA/wiki/Preparing-Seurat-Object-for-SAHA)
+Extra functions: [Auxiliary Functions] 
 
 Troubleshooting: [Improving SAHA Runs](https://github.com/neurogenetics/SAHA/wiki/4-Troubleshooting)
 
