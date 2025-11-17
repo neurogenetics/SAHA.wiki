@@ -7,20 +7,16 @@
 - [Required Files](#required-files)
 - [Vignette](#vignette)
   - [1. Marker Richness and Diversity](#1-marker-richness-and-Diversity)
-  - [2. Marker Diversity](#2-marker-diversity)
-  - [3. Tune Markers](#3-tune-markers)
-  - [4. Self Similarity](#4-self-similarity)
+  - [2. Self Similarity](#2-self-similarity)
   - [5. Marker-based](#5-marker-based)
   - [6. Marker-free](#6-marker-free)
-  - [7. Auto and Semi-Auto Annotations](#7-auto-and-semi-auto-annotations)
-  - [8. Parameters](#8-parameters)
-  - [9. Html Report](#9-html-report)
-  - [10. Exporting Annotations](#10-exporting-annotations)
+  - [7. Investigate](#7-investigate)
 
 </details>
 
-
 ## Vignette
+
+The RDS file used in this vignette can be found [here](https://github.com/neurogenetics/SAHA/wiki/1-Preparing-Seurat-Object-for-SAHA).
 
 ### **1. Marker Richness and Diversity**
 
@@ -43,9 +39,8 @@ Marker_Richness(ann)
 
 We can also filter our SAHA object with a seurat object's most variable features, demonstrated below. 
 
-Varfeat cannot be calculated from the dataframes input into SAHA alone. These must be saved separately from your single cell data object and input as a string of gene names. For demonstration here, we used [10X genomics 5k Adult mouse dataset](https://www.10xgenomics.com/datasets/5k-adult-mouse-brain-nuclei-isolated-with-chromium-nuclei-isolation-kit-3-1-standard). Your varfeat object will likely be either 2000 or 5000 genes.
+Varfeat cannot be calculated from the dataframes input into SAHA alone. These must be saved separately from your single cell data object and input as a string of gene names.  Your varfeat object will likely be either 2000 or 5000 genes.
 
-The RDS file used in this vignette can be found [here](https://github.com/neurogenetics/SAHA/wiki/1-Preparing-Seurat-Object-for-SAHA).
 
 ```{r}
 varfeat=VariableFeatures(seurat_obj)
