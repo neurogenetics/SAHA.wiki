@@ -67,9 +67,7 @@ write.csv(cluster_markers, file = "test_markers.csv", row.names = FALSE)
 saveRDS(seurat_obj, file = "test_seurat_object.rds")
 ```
 
-You are done with data prep! Feel free to move onto [Step 2](https://github.com/neurogenetics/SAHA/wiki/2-Installation-&-Quickstart).
-
-*This next step is not necessary, just used to automate part of the pipeline.*
+You are done with data prep! *This next step is not necessary, just used to automate part of the pipeline.* Feel free to move onto [Step 2](https://github.com/neurogenetics/SAHA/wiki/2-Installation-&-Quickstart).
 
 For users already familiar with processing Seurat objects, and with the object preprocessed (including QC, normalization, and linear reduction), simply run Seurat2SAHA to extract both AverageExpression and FindAllMarkers data. SAHA provides an option to do this automatically, converting all necessary information from your Seurat object into SAHA inputs.
 
