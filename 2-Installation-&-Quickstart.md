@@ -1,9 +1,3 @@
-
-## Table of Contents
-- [Installation](#installation)
-- [Test Data](#test-data)
-- [Quickstart](#quickstart)
-
 </div>
 
 ## Installation
