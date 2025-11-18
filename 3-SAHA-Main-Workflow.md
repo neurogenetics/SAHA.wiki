@@ -13,7 +13,7 @@
   - [5. Marker-free](#5-marker-free)
   - [6. Auto and Semi-Auto Annotations](#6-auto-and-semi-auto-annotations)
   - [7. Parameters](#7-parameters)
-  - [8. Html Report](#8-html-report)
+  - [8. HTML Report](#8-html-report)
   - [9. Exporting Annotations](#9-exporting-annotations)
 
 </details>
@@ -263,8 +263,8 @@ The example shown above is using Average Expression as the annotation method. Th
 
 If you chose to run **both** Marker-based and Marker-free automatic annotation on your data, you will note that there are several possibilities:
    
-- INCONCLUSIVE - auto annotation yielded no results (see [TROUBLESHOOTING](https://github.com/neurogenetics/SAHA/wiki/4-Troubleshooting) for more info)
-- DISAGREEMENT - Marker-based and Marker-free yielded two separate annotations
+- INCONCLUSIVE - auto annotation yielded no results. (see [TROUBLESHOOTING](https://github.com/neurogenetics/SAHA/wiki/5-Troubleshooting) for more info)
+- DISAGREEMENT - Marker-based and Marker-free yielded two separate annotations.
 - MATCH - Marker-based and Marker-free yielded one best match!
 
 ```{r}
@@ -288,7 +288,7 @@ https://github.com/user-attachments/assets/c8f4abe0-80a4-4610-ace3-a6ab19581c85
 
 ![image](https://github.com/user-attachments/assets/d357eca0-88ed-4a6c-94ae-e13fedf4a29b)
 
-For users who want an *even quicker* way to annotate their dataset, please use refine = auto. Make sure your auto variable and semi_auto are using the same data_type! As a reminder, your options are `Markers`, `AvgExp`, and `Both`. 
+For users who want an *even quicker* way to annotate their dataset, please use `refine = auto`. Make sure your `auto` variable and `semi_auto` variable are using the same `data_type` argument! As a reminder, your argument options are `Markers`, `AvgExp`, or `Both`. 
 
 ```{r, eval=FALSE}
 auto=AutoAnnotate(ann,data_type = "Both") # data_type must match with AutoAnnotate
@@ -296,7 +296,7 @@ auto
 semi_auto=SemiAutoAnnotate(ann,data_type = "Both", refine = auto)
 semi_auto
 ```
-
+Using this approach, only inconclusive annotations are highlighted for manual refinement, making the process faster. Additionally, having a complete list of annotations simplifies downstream visualization and analysis
 
 ### **7. Parameters**
 [🔝 Return to Top](#top)
@@ -311,11 +311,24 @@ ann@params$summary
 ![image](https://github.com/user-attachments/assets/76e8bdd2-2728-420a-b0cb-b0be10b42fad)
 
 
-### **8. Html Report**
+### **8. HTML Report**
 [🔝 Return to Top](#top)
+
+Additionally, users have the choice to store their results as an HTML. Here are some provided templates to use. Be sure that you have already ran your auto or semi_auto variables before running this HTML step. 
+
+```{r, eval=FALSE}
+Generate_SAHA_Report(ann, auto = auto, output_file = "your/file/name/or/path/here")
+# Or 
+Generate_SAHA_Report(ann, auto = semi_auto, output_file = "your/file/name/or/path/here")
+```
 
 ### **9. Exporting Annotations**
 [🔝 Return to Top](#top)
+
+To bring it full circle, here is a pipeline to use your newly annotated dataset and relabel your previous umap. 
+
+
+
 </div>
 
 
