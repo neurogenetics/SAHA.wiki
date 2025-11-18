@@ -10,7 +10,7 @@
 
 This package requires the following R packages:
 
-ape, circlize, ComplexHeatmap, corrplot, dendextend, dplyr, eulerr, ggh4x, ggpubr, ggrepel, methods, reshape2, Seurat, testthat, and vegan.
+ape, circlize, ComplexHeatmap, corrplot, dendextend, dplyr, eulerr, forcats, ggh4x, ggplot2, ggpubr, ggrepel, reshape2, rmarkdown, Seurat, stringr, tibble, tidyr, and vegan.
 
 All dependencies will be installed automatically with SAHA, but if any fail, you may need to install them manually.
 
@@ -24,8 +24,6 @@ devtools::install_github("neurogenetics/SAHA")
 #Optional download if you are going to use default databases
 devtools::install_github("neurogenetics/SAHAdata")
 ```
-
-*Upon stable release, instructions for CRAN installation will be posted here.*
 
 ## Test Data
 
@@ -63,5 +61,4 @@ This first type of SAHA analysis uses a marker-based annotation approach which o
 SAHA(query = query_AvgExp, db = CB_AvgExp,meta = meta, data_type = "AvgExp")
 ```
 
-The second type of analysis is a marker-free approach. (insert info here)
-
+The marker-free annotation approach identifies significantly enriched clusters and assigns their corresponding cell types. Unlike the marker-based method, which relies on Fisher’s exact test, the marker-free analysis uses Pearson’s correlation. Both approaches provide fast, intuitive ways to annotate clusters and highlight which cell types they are most likely to represent.
