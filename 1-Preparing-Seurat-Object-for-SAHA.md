@@ -41,6 +41,7 @@ seurat_obj <- FindVariableFeatures(seurat_obj, selection.method = "vst", nfeatur
 seurat_obj <- ScaleData(seurat_obj, features = rownames(seurat_obj))
 seurat_obj <- RunPCA(seurat_obj, features = VariableFeatures(object = seurat_obj))
 ElbowPlot(seurat_obj, ndims = 50)
+seurat_obj <- RunUMAP(seurat_obj, dims = 1:25)
 ```
 
 ### 6. Select # of Dimensions for Clustering
