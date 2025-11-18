@@ -9,13 +9,12 @@
   - [1. Create Object](#1-create-object)
   - [2. Initialize Object](#2-initialize-object)
   - [3. Tune Markers](#3-tune-markers)
-  - [4. Self Similarity](#4-self-similarity)
-  - [5. Marker-based](#5-marker-based)
-  - [6. Marker-free](#6-marker-free)
-  - [7. Auto and Semi-Auto Annotations](#7-auto-and-semi-auto-annotations)
-  - [8. Parameters](#8-parameters)
-  - [9. Html Report](#9-html-report)
-  - [10. Exporting Annotations](#10-exporting-annotations)
+  - [4. Marker-based](#4-marker-based)
+  - [5. Marker-free](#5-marker-free)
+  - [6. Auto and Semi-Auto Annotations](#6-auto-and-semi-auto-annotations)
+  - [7. Parameters](#7-parameters)
+  - [8. Html Report](#8-html-report)
+  - [9. Exporting Annotations](#9-exporting-annotations)
 
 </details>
 
@@ -120,42 +119,6 @@ ann=Initialize_Markers(ann)
 ```
 ![image](https://github.com/user-attachments/assets/c742894d-1387-4c26-bafd-1e0a4beb77a9)
 
-Marker_Richness is used for visualization purposes. (add more here from Dom's version)
-
-```{r, fig.width=7, fig.height=7}
-Marker_Diversity(ann)
-```
-
-<img src="https://github.com/neurogenetics/SAHAdata/blob/main/files/SAHAObject_output3.png" 
-     alt="Example summary upon calling SAHA object" 
-     width="700" height="500"> 
-
-```{r, fig.width=7, fig.height=7}
-Marker_Richness(ann)
-```
-<img src="https://github.com/neurogenetics/SAHAdata/blob/main/files/SAHAObject_output4.png" 
-     alt="Example summary upon calling SAHA object" 
-     width="600" height="500"> 
-
-We can also filter our SAHA object with a seurat object's most variable features, demonstrated below. 
-
-Varfeat cannot be calculated from the dataframes input into SAHA alone. These must be saved separately from your single cell data object and input as a string of gene names. For demonstration here, we used [10X genomics 5k Adult mouse dataset](https://www.10xgenomics.com/datasets/5k-adult-mouse-brain-nuclei-isolated-with-chromium-nuclei-isolation-kit-3-1-standard). Your varfeat object will likely be either 2000 or 5000 genes.
-
-The RDS file used in this vignette can be found [here](https://github.com/neurogenetics/SAHA/wiki/1-Preparing-Seurat-Object-for-SAHA).
-
-```{r}
-varfeat=VariableFeatures(seurat_obj)
-```
-
-Need description here from Dom's function talking about the graph showing a subset of the original set of genes based on only the variable features.
-
-```{r, results='hide'}
-Marker_Richness(ann,varfeat = varfeat)
-```
-
-<img src="https://github.com/neurogenetics/SAHAdata/blob/main/files/SAHAObject_output5.png" 
-     alt="Example summary upon calling SAHA object" 
-     width="600" height="500"> 
 
 ### **3. Tune Markers**
 
@@ -192,45 +155,8 @@ One way to investigate whether or not you made a decision is to investigate what
    - Few markers: Indicates your "Cluster-of-interest VS. ALL" calculation yieled not much different from every other cell
    - Low markers in varfeat: Most clustering algorithms require the input of variable features (LINK) so if a cluster's markers do not contain many varfeats your dimensionality reduction and cluster identification it could indicate overclustering & debris- or ambient signals.
  
-### **4. Self Similarity**
 
-[🔝 Return to Top](#top)
-
-To some extent, self-similarity has already been determined in your dataset. However, over-interpreting distance in two dimensions (PCA,tSNE, UMAP) is heavily frowned upon for annotation (CITE CITE CITE). Remember that reduced dimensions are just that... reductions. They are randomly signed (+/-) and scaled to your data (-1 and 1 might be just as "far" as -100 and 100 given prior decisions concerning data processing). "Is cluster 1 and cluster 10 similar?", don't take a reduction... look at the **data**.
-
-```{r, fig.width=8, fig.height=6}
-ann=Initialize_Self_Similiarity(ann,slot = "Markers")
-ann=Create_SelfSimilarity_Viz(ann,slot = "Markers")
-call_SAHA_plots(ann, plot_type = "self-similarity",data_type = "Markers")
-```
-
-![SAHAObject_output7](https://github.com/user-attachments/assets/2ace5768-92f5-45e4-bbe0-039813c8c8c7)
-
-```{r, fig.width=8, fig.height=6}
-ann=Initialize_Self_Similiarity(ann,slot = "AvgExp")
-ann=Create_SelfSimilarity_Viz(ann,slot = "AvgExp")
-call_SAHA_plots(ann, plot_type = "self-similarity",data_type = "AvgExp")
-```
-
-![SAHAObject_output8](https://github.com/user-attachments/assets/2ab183ee-093f-441f-86e5-125b0a257768)
-
-```{r, fig.width=8, fig.height=6}
-shared_marker_df=Investigate_Self_Similarity(ann,cluster1 = 1, cluster2 = 10,shared_df = TRUE)
-```
-
-![SAHAObject_output9](https://github.com/user-attachments/assets/e7ebb2a7-8026-454c-a33e-c50b3055ec09)
-
-```{r, fig.width=8, fig.height=6}
-head(shared_marker_df)
-```
-
-![SAHAObject_output10](https://github.com/user-attachments/assets/bf2c9f3e-a60a-4b47-b461-94f578dbe49b)
-
-For markers this similarity can be quantified as "shared markers" (if cluster 1 and cluster 10 both contain 200 of the same markers, "shared markers" = 200). For AvgExp a correlation between min-max scaled expression indicate high similarity (cluster1-GeneX = 99th percentile + cluster10-GeneX = 99th percentile == correlated).
-
-You will notice significant disparity in AvgExp correlation in targeted or downsampled datasets. However if whole-transcriptome data is analyzed, it is likely the only correlation for all 20k some genes will only reveal correlation between self (cluster1-cluster1).
-
-### **5. Marker-based**
+### **4. Marker-based**
 
 [🔝 Return to Top](#top)
 
@@ -245,57 +171,16 @@ ann@results$marker_based$dotplot_all
 
 - All enrichments (significant, p < 0.05) and non-significant are plotted by default using the `call_SAHA_plots()` function shown above.
 
-```{r, fig.width=8, fig.height=6}
-ann@results$marker_based$dotplot_sig
-```
-
-![image](https://github.com/user-attachments/assets/63f22db0-3471-413b-8bec-f9c45b56e4e7)
-
-- Only significant enrichments are available in `ann@results$marker_based$dotplot_sig`
-
-```{r, fig.width=8, fig.height=6}
-ann@results$marker_based$dotplot_best
-```
-
-![image](https://github.com/user-attachments/assets/723d232c-17fb-4cab-8c7c-1c1bbb96d7f1)
-
-Most significant enrichments are available in `ann@results$marker_based$dotplot_best`
-
 If a cluster has no significant enrichmnents please consult the [troubleshooting page](https://github.com/neurogenetics/SAHA/wiki/4-Troubleshooting).
 
-Once annotations have been completed you may investigate the enrichment one of two ways:
-
-```{r, fig.width=8, fig.height=6}
-Investigate_Marker_Based(ann,query_cluster = 0,plot = "stacked")
-```
-![image](https://github.com/user-attachments/assets/8c5fa15b-8265-4064-8fb7-a78146a9669d)
-
-Stacked Barplot: for a query cluster, dotplot will show how many markers (could) be in each group colored by how many markers are in each
-group.
-
-```{r, fig.width=8, fig.height=6}
-Investigate_Marker_Based(ann,query_cluster = 0,plot = "venn", db_cell_type = "327 Oligo NN")
-```
-
-![image](https://github.com/user-attachments/assets/ca6cfd4d-eaa7-4043-afe5-0e117b499687)
-
-Venn: for a query cluster & a selected annotation, a venn diagram will show how many markers overlap and print their names in the
-console.
-
-![image](https://github.com/user-attachments/assets/220bdc26-09d7-4e28-bd97-1d8004af88eb)
-
-### **6. Marker-free**
+### **5. Marker-free**
 
 [🔝 Return to Top](#top)
-
-**For targeted or panel-based data, Marker-based annotation is recommended.** 
-
-Many targeted approaches do not contain enough marker genes to make a clear decision. Given that these assays are sparse (read more HERE), even the inclusion of 1 marker for your cell-type of
+**For targeted or panel-based data, Marker-based annotation is recommended.**  However, many targeted approaches do not contain enough marker genes to make a clear decision. Given that these assays are sparse (read more HERE), even the inclusion of 1 marker for your cell-type of
 interest may not be covered at a depth where they will show up with marker calculations. Instead use all of the expression in your data object to search annotations.
 
-It is critical that both your query and db dataframe are calculated the same way. This will allow different gene expression assays to be
-compared to each other (i.e. Image Based Hybridization assays vs. Sequencing-based assays). To ensure they are scaled properly please
-see the Data Preparation page (LINK).
+It is critical that both your query and database dataframe are calculated the same way. This will allow different gene expression assays to be
+compared to each other (i.e. Image Based Hybridization assays vs. Sequencing-based assays).
 
 ```{r, fig.width=8, fig.height=6}
 ann=Initialize_MarkerFree(ann = ann)
@@ -346,21 +231,12 @@ Annotation is often described as an "iterative process" involving literature sea
 
 First, if you desire a one-click auto annotation... this option is available but we recommend extreme caution.
 
-### **7. Auto and Semi-Auto Annotations**
+### **6. Auto and Semi-Auto Annotations**
 
 [🔝 Return to Top](#top)
 
-If you chose to run both Marker-based and Marker-free automatic annotation on your data, you will note that there are several possibilities:
-   
-- INCONCLUSIVE - auto annotation yielded no results (see [TROUBLESHOOTING](https://github.com/neurogenetics/SAHA/wiki/4-Troubleshooting) for more info)
-- DISAGREEMENT - Marker-based and Marker-free yielded two separate annotations
-- MATCH - Marker-based and Marker-free yielded one best match!
+SAHA gets it's name from the idea that a user's own eye (or hand) is needed to make some biological decisions. In this interactable function, you will see the results of SAHA on a per-cluster basis and be asked to write in your preferred annotation. But before we dive in to naming your clusters, please take a look at the different structures of the `Markers` dataframe and the `AvgExp` dataframe.
 
-SAHA gets it's name from the idea that a user's own eye (or hand) is needed to make some biological decisions. In this promptable function, you will see the results of SAHA on a per-cluster basis and be asked to write in your preferred annotation.
-
-Please note - you do not have to choose the name on the screen. If a neuron cluster gets two GABA-ergic annotations, you may write
-
-"GABA", "Inhibitory Neuron", "Unknown", or any name you'd like.
 
 ```{r}
 auto=AutoAnnotate(ann,data_type = "Markers")
@@ -385,6 +261,12 @@ The example shown above is using Average Expression as the annotation method. Th
 
 - best_match.1 = Pearson's correlation coefficient (in this example its pearson's, however there are other options available!)
 
+If you chose to run **both** Marker-based and Marker-free automatic annotation on your data, you will note that there are several possibilities:
+   
+- INCONCLUSIVE - auto annotation yielded no results (see [TROUBLESHOOTING](https://github.com/neurogenetics/SAHA/wiki/4-Troubleshooting) for more info)
+- DISAGREEMENT - Marker-based and Marker-free yielded two separate annotations
+- MATCH - Marker-based and Marker-free yielded one best match!
+
 ```{r}
 auto=AutoAnnotate(ann,data_type = "Both")
 auto
@@ -398,13 +280,15 @@ semi_auto=SemiAutoAnnotate(ann,data_type = "Both") # data_type must match with A
 semi_auto=SemiAutoAnnotate(ann,data_type = "Both", existing = semi_auto)
 semi_auto
 ```
-Please view the videos for an example on how to use SemiAutoAnnotate()
+Please view the videos for an example on how to use SemiAutoAnnotate(). Please note - you do not have to choose the name on the screen. If a neuron cluster gets two GABA-ergic annotations, you may write:
+
+"GABA", "Inhibitory Neuron", "Unknown", or any name you'd like.
 
 https://github.com/user-attachments/assets/c8f4abe0-80a4-4610-ace3-a6ab19581c85
 
 ![image](https://github.com/user-attachments/assets/d357eca0-88ed-4a6c-94ae-e13fedf4a29b)
 
-For users who want an even quicker way to annotate their dataset, please use refine = auto. Make sure you have your auto variable and semi_auto are using the same data_type! As a reminder, your options are `Markers`, `AvgExp`, and `Both`. 
+For users who want an *even quicker* way to annotate their dataset, please use refine = auto. Make sure your auto variable and semi_auto are using the same data_type! As a reminder, your options are `Markers`, `AvgExp`, and `Both`. 
 
 ```{r, eval=FALSE}
 auto=AutoAnnotate(ann,data_type = "Both") # data_type must match with AutoAnnotate
@@ -414,7 +298,7 @@ semi_auto
 ```
 
 
-### **8. Parameters**
+### **7. Parameters**
 [🔝 Return to Top](#top)
 
 If you are interested in obtaining the parameters used during your SAHA analysis, run the following code at any point to obtain the used parameters. 
@@ -427,10 +311,10 @@ ann@params$summary
 ![image](https://github.com/user-attachments/assets/76e8bdd2-2728-420a-b0cb-b0be10b42fad)
 
 
-### **9. Html Report**
+### **8. Html Report**
 [🔝 Return to Top](#top)
 
-### **10. Exporting Annotations**
+### **9. Exporting Annotations**
 [🔝 Return to Top](#top)
 </div>
 
