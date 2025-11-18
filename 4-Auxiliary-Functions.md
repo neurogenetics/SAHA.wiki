@@ -157,20 +157,6 @@ Investigate_MarkerFree(ann = ann,query_cluster = 0,db_cell_type = "327.Oligo.NN"
 ```
 ![image](https://github.com/user-attachments/assets/a44c1c1c-eae9-492e-836b-635f6fbde31d)
 
-Additioanlly we have included options for any object to be downsampled to a set gene list. If one assay is whole-transcriptome, but the other is panel based the Downsampling will happen automatically. However, if you wish to annotated based on a specific set of genes you may include a custom_ds argument.
-
-```{r}
-downsample_list = VariableFeatures(seurat_obj)
-ann=Downsample(ann,custom_ds=downsample_list)
-ann=NormalizeDS(ann,assay_query = "RNA")
-ann=CorrelateDS(ann)
-ann@results$marker_free$corr
-call_SAHA_plots(ann, plot_type = "Marker-free",data_type = "AvgExp")
-Investigate_MarkerFree(ann = ann,query_cluster = 0,db_cell_type = "327.Oligo.NN")
-```
-
-![image](https://github.com/user-attachments/assets/95cb2fce-bdf8-4273-bcd8-f0d99771f2da)
-
 </div>
 
 
