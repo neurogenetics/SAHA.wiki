@@ -125,6 +125,12 @@ Most significant enrichments are available in `ann@results$marker_based$dotplot_
 
 If a cluster has no significant enrichmnents please consult the [troubleshooting page](https://github.com/neurogenetics/SAHA/wiki/4-Troubleshooting).
 
+Finally, we provide a barplot to examine the amount of total markers that your database contains. 
+```{r, fig.width=8, fig.height=6}
+ann@results$marker_based$markers_barplot
+```
+<img width="785" height="818" alt="image" src="https://github.com/user-attachments/assets/53c934b6-514d-401b-8629-a898bb8cbebf" />
+
 
 
 ### **4. Investigate**
@@ -151,11 +157,6 @@ Venn: for a query cluster & a selected annotation, a venn diagram will show how 
 console.
 
 ![image](https://github.com/user-attachments/assets/220bdc26-09d7-4e28-bd97-1d8004af88eb)
-
-```{r}
-Investigate_MarkerFree(ann = ann,query_cluster = 0,db_cell_type = "327.Oligo.NN")
-```
-![image](https://github.com/user-attachments/assets/a44c1c1c-eae9-492e-836b-635f6fbde31d)
 
 </div>
 
