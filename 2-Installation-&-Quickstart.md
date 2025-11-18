@@ -55,10 +55,6 @@ The marker-free annotation approach identifies significantly enriched clusters a
 SAHA(query = query_AvgExp, db = CB_AvgExp,meta = meta, data_type = "AvgExp")
 ```
 
-
-For users who are wanting to run both analyses at the same time:
-```{r, fig.width=7, fig.height=7}
-SAHA(query = query_AvgExp, db = CB_AvgExp,meta = meta, data_type = "Both")
-```
+For those wanting to run both analyses at the same time, the quickstart feature will no longer be useful and we encourage the users to use our guide found [here](https://github.com/neurogenetics/SAHA/wiki/3-SAHA-Main-Workflow)
 
 
