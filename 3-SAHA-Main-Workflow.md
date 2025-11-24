@@ -327,7 +327,16 @@ Generate_SAHA_Report(ann, auto = semi_auto, output_file = "your/file/name/or/pat
 
 To bring it full circle, here is a pipeline to use your newly annotated dataset and relabel your previous umap. 
 
-
+```{r, eval=FALSE}
+# Before Annotation
+DimPlot(seurat_obj, reduction = "umap", label = TRUE)
+new.cluster.ids <- semi_auto$new_names
+names(new.cluster.ids) <- semi_auto$old_names
+seurat_obj <- RenameIdents(seurat_obj, new.cluster.ids)
+seurat_obj$SAHA_anno <- Idents(seurat_obj)
+# After annotation
+DimPlot(seurat_obj, reduction = "umap", label = TRUE)
+```
 
 </div>
 
