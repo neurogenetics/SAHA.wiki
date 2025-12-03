@@ -25,7 +25,6 @@ SAHA is a user-friendly package that accepts simple meta-data level input, allow
 
 Whether you're capable of running every single-cell package ever released or have just completed your first single-cell vignette, SAHA offers options to **Create**, **Investigate**, or **Refine** cell annotations based on:
 
-- Self-similarity: likeness of clusters within your query data
 - Marker-based: presence of markers in a known database
 - Marker-free: expression of **non-marker genes** in your data
 
