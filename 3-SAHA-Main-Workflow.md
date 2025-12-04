@@ -175,6 +175,7 @@ If a cluster has no significant enrichmnents please consult the [troubleshooting
 ### **5. Marker-free**
 
 [🔝 Return to Top](#top)
+
 **For targeted or panel-based data, Marker-based annotation is recommended.**  However, many targeted approaches do not contain enough marker genes to make a clear decision. Given that these assays are sparse (read more HERE), even the inclusion of 1 marker for your cell-type of
 interest may not be covered at a depth where they will show up with marker calculations. Instead use all of the expression in your data object to search annotations.
 
@@ -192,47 +193,14 @@ call_SAHA_plots(ann, plot_type = "Marker-free",data_type = "AvgExp")
 ![image](https://github.com/user-attachments/assets/95cb2fce-bdf8-4273-bcd8-f0d99771f2da)
 
 
-```{r}
-Investigate_MarkerFree(ann = ann,query_cluster = 0,db_cell_type = "327.Oligo.NN")
-```
-![image](https://github.com/user-attachments/assets/a44c1c1c-eae9-492e-836b-635f6fbde31d)
-
-Additioanlly we have included options for any object to be downsampled to a set gene list. If one assay is whole-transcriptome, but the other is panel based the Downsampling will happen automatically. However, if you wish to annotated based on a specific set of genes you may include a custom_ds argument.
-
-```{r}
-downsample_list = VariableFeatures(seurat_obj)
-ann=Downsample(ann,custom_ds=downsample_list)
-ann=NormalizeDS(ann,assay_query = "RNA")
-ann=CorrelateDS(ann)
-ann@results$marker_free$corr
-call_SAHA_plots(ann, plot_type = "Marker-free",data_type = "AvgExp")
-Investigate_MarkerFree(ann = ann,query_cluster = 0,db_cell_type = "327.Oligo.NN")
-```
-
-![image](https://github.com/user-attachments/assets/95cb2fce-bdf8-4273-bcd8-f0d99771f2da)
 
 
-Your data may look similar visually but you can always check the datasets before and after downsampling. Below are some before and after values within the heatmap. 
-
-![image](https://github.com/user-attachments/assets/2080d4a2-74ad-4ac3-90f3-e9e7f65a5472)
-
-
-![image](https://github.com/user-attachments/assets/40e34a84-febb-4a22-84a7-03e6845dad8f)
-
-This option will alter your results, but can be particularly powerful if there are genes in a panel that you do not expect to contribute to cell identity (e.g. a 1000 gene panel with 500 genes expressed normally and 500 genes only expressed in a disease condition). In this example we would recommend removing the genes you want to test and only keep genes you expect to be in both your dataset and a normal wildtype condition.
-
-You have the option to visualize a scatterplot of all downsampled genes in a cluster of interest vs an annotated cell type in the database.
-
-The top 10 correlated genes (high in query and db) as well as top 10 outliers (only in query OR db) will be automatically labeled on the plot.
-
-**Getting Annotations & SAHA to Seurat**
-Annotation is often described as an "iterative process" involving literature search, reading through dozens of spreadsheets, and re-doing several times until the data makes biological sense. While the later point is specific to your study the former two points can be aided by quick visualizations and semi-automated annotation.
-
-First, if you desire a one-click auto annotation... this option is available but we recommend extreme caution.
 
 ### **6. Auto and Semi-Auto Annotations**
 
 [🔝 Return to Top](#top)
+
+Annotation is often described as an "iterative process" involving literature search, reading through dozens of spreadsheets, and re-doing several times until the data makes biological sense. While the later point is specific to your study the former two points can be aided by quick visualizations and semi-automated annotation.
 
 SAHA gets it's name from the idea that a user's own eye (or hand) is needed to make some biological decisions. In this interactable function, you will see the results of SAHA on a per-cluster basis and be asked to write in your preferred annotation. But before we dive in to naming your clusters, please take a look at the different structures of the `Markers` dataframe and the `AvgExp` dataframe.
 
