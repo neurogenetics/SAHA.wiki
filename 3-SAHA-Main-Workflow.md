@@ -21,7 +21,7 @@
 
 SAHA is a user-friendly package that accepts simple meta-data level input, allowing for easy exploration of cell annotation in single-cell and spatial RNA sequencing datasets. Using either marker gene or average expression data frames, users can compare the similarity of their unannotated clusters to **any** annotations found in the literature.
 
-**Importantly:** This approach differs from label-transfer and integration-based approaches in that it does not requre a large Seurat, SCE, Anndata, or any common data type in which the computational burden of the pipeline scales with the size of an object. Most (if not all) data processed by SAHA can run on a standard laptop without the need for high-RAM devices or supercomputers. 
+**Importantly:** This approach differs from label-transfer and integration-based approaches in that it does not require a large Seurat, SCE, Anndata, or any common data type in which the computational burden of the pipeline scales with the size of an object. Most (if not all) data processed by SAHA can run on a standard laptop without the need for high-RAM devices or supercomputers. 
 
 Whether you're capable of running every single-cell package ever released or have just completed your first single-cell vignette, SAHA offers options to **Create**, **Investigate**, or **Refine** cell annotations based on:
 
@@ -30,7 +30,7 @@ Whether you're capable of running every single-cell package ever released or hav
 
 ## Required Files
 
-In order to run SAHA, you may load in the following:
+To run SAHA, you may load in the following:
 
 - Query_markers: a dataframe output of Seurat::FinadAllMarkers() from your unannotated data
 - Query_AvgExp: a dataframe output of Seurat::AverageExpression() from your unannotated data
@@ -42,7 +42,7 @@ At least one pair must be present:
 - Markers (Marker-based SAHA)
 - AvgExp (Marker-free SAHA). 
 
-However you may also load **both** in the same SAHA object.
+However, you may also load **both** in the same SAHA object.
 
 **The "Database"**
 
@@ -62,7 +62,7 @@ This data is stored in package `SAHAdata` and may be loaded in with data({ROI}_M
 * STR: Striatum
 * TH: Thalamus
 
-However, we (the creators of SAHA) recognize that this may not match your data. You have the freedom to input any similarly-structured dataframes if you'd like to run against a database of your choice. In this way, you may select annotations from a previous study, another online database, or your own DIY database. For more information on how to run custom databases please visit our [SAHA With Custom Database vignette](https://github.com/neurogenetics/SAHA/wiki/SAHA-with-Custom-Database).
+However, we (the creators of SAHA) recognize that this may not match your data. You have the freedom to input any similarly structured data frames if you'd like to run against a database of your choice. In this way, you may select annotations from a previous study, another online database, or your own DIY database. For more information on how to run custom databases please visit our [SAHA With Custom Database vignette](https://github.com/neurogenetics/SAHA/wiki/SAHA-with-Custom-Database).
 
 
 ## Vignette
@@ -99,7 +99,7 @@ Upon calling `ann` the output should summarize what is currently in the object:
 
 ![image](https://github.com/user-attachments/assets/5fb64592-ab8f-478b-a668-9c0e63c27d47)
   
-Your Markers or AvgExp will be stored in ann@query and ann@db without any alteration. If you subset or initialize your markers in a way that doesn't give you desired results, restart from this point without creating a new object.
+Your Markers or AvgExp will be stored in ann@query and ann@db without any alteration. If you were to subset or initialize your markers in a way that doesn't give you desired results, restart from this point without creating a new object.
 
 ### **2. Initialize Object**
 
@@ -111,7 +111,7 @@ Initialize_markers() filters markers from query and database datasets based on s
  - sens_thresh <= 0.25 (Sensitivity; stored as pct.2)
  - spec_thresh >= 0.75 (Specificity; stored as pct.1) 
 
-These values are the suggested cutoff and you should alter them carefully.
+These values are the suggested cutoff, and you should alter them carefully.
 
 ```{r}
 ann=Initialize_Markers(ann)
@@ -143,7 +143,7 @@ By running Tune_Markers() you have lowered the median markers per cluster from 1
 
 ![image](https://github.com/user-attachments/assets/49689ec9-bdb4-42e8-8800-f52e5b13ac12)
 
-One way to investigate whether or not you made a decision is to investigate what we call "diversity" and "richness":
+SAHA provides two metrics—diversity and richness—that help you interpret the effects of your tuning parameters:
 
 - Diversity: Shannon Diversity Index (CITE) to identify high- or low- diversity clusters
    - High Diversity: Clusters with diverse markers may contain many markers to various cell types
@@ -179,7 +179,7 @@ If a cluster has no significant enrichmnents please consult the [troubleshooting
 **For targeted or panel-based data, Marker-based annotation is recommended.**  However, many targeted approaches do not contain enough marker genes to make a clear decision. Given that these assays are sparse (read more HERE), even the inclusion of 1 marker for your cell-type of
 interest may not be covered at a depth where they will show up with marker calculations. Instead use all of the expression in your data object to search annotations.
 
-It is critical that both your query and database dataframe are calculated the same way. This will allow different gene expression assays to be
+It is critical that both your query and database data frame are calculated the same way. This will allow different gene expression assays to be
 compared to each other (i.e. Image Based Hybridization assays vs. Sequencing-based assays).
 
 ```{r, fig.width=8, fig.height=6}
@@ -202,7 +202,7 @@ call_SAHA_plots(ann, plot_type = "Marker-free",data_type = "AvgExp")
 
 Annotation is often described as an "iterative process" involving literature search, reading through dozens of spreadsheets, and re-doing several times until the data makes biological sense. While the later point is specific to your study the former two points can be aided by quick visualizations and semi-automated annotation.
 
-SAHA gets it's name from the idea that a user's own eye (or hand) is needed to make some biological decisions. In this interactable function, you will see the results of SAHA on a per-cluster basis and be asked to write in your preferred annotation. But before we dive in to naming your clusters, please take a look at the different structures of the `Markers` dataframe and the `AvgExp` dataframe.
+SAHA gets its name from the idea that a user's own eye (or hand) is needed to make some biological decisions. In this interactable function, you will see the results of SAHA on a per-cluster basis and be asked to write in your preferred annotation. But before we dive in to naming your clusters, please look at the different structures of the `Markers` data frame and the `AvgExp` data frame.
 
 
 ```{r}
@@ -226,7 +226,7 @@ auto
 
 The example shown above is using Average Expression as the annotation method. This is particularly useful if you don't have statistical marker-based queries or datasets to draw your comparisons. 
 
-- best_match.1 = Pearson's correlation coefficient (in this example its pearson's, however there are other options available!)
+- best_match.1 = Pearson's correlation coefficient (in this example its Pearson's, however there are other options available!)
 
 If you chose to run **both** Marker-based and Marker-free automatic annotation on your data, you will note that there are several possibilities:
    
