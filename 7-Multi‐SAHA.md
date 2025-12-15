@@ -15,11 +15,11 @@ If you haven't already installed SAHA and its dependencies, please refer to the 
 
 ## Resolution Refinement
 
-- Provide some background information as to why we may want to run this chunk of code-
+Different clustering resolutions allow us to examine cellular structure at multiple levels of granularity, helping determine whether broad cell types or finer sub populations are most appropriate for downstream annotation.
 
-- Explain that: 
-We will need an RDS object with standard preprocessing (specifically findnearestneighbors() + general pre-processing)
-Also this pipeline is assuming the user wants both "AvgExp and Markers" to be ran (Both) but can be easily changed within the code itself to switch to just one or the other.
+To run the resolution refinement step, the input must be a Seurat object saved as an RDS file that has undergone standard preprocessing. At minimum, this includes normalization, dimensionality reduction, and construction of the shared nearest neighbor graph via FindNeighbors(), as clustering at multiple resolutions relies on an existing neighbor graph.
+
+This pipeline is configured by default to evaluate annotations using both average expression profiles and marker gene information (data_type = "Both"). This combined approach provides complementary signals for more robust annotation; however, users can easily modify the code to run only one data source (either "AvgExp" or "Markers") depending on their analysis goals or computational constraints. Please check the full workflow if you want a more-hands on approach.
 
 ### 1. Loading your libraries
 [🔝 Return to Top](#top)
