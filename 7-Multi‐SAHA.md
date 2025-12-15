@@ -21,6 +21,15 @@ To run the resolution refinement step, the input must be a Seurat object saved a
 
 This pipeline is configured by default to evaluate annotations using both average expression profiles and marker gene information (data_type = "Both"). This combined approach provides complementary signals for more robust annotation; however, users can easily modify the code to run only one data source (either "AvgExp" or "Markers") depending on their analysis goals or computational constraints. Please check the full workflow if you want a more-hands on approach.
 
+If you didn't read any of the above, just make sure your Seurat object has ran the following:
+
+- QC
+- NormalizeData()
+- FindVariableFeatures() 
+- ScaleData() 
+- RunPCA()
+- FindNeighbors()
+
 ### 1. Loading your libraries
 [🔝 Return to Top](#top)
 ```{r,results="hide", message=FALSE}
