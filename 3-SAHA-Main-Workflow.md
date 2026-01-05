@@ -130,7 +130,7 @@ If you do not know where to start, we recommend the following:
 
 - Use relative cutoffs to limit what you consider a marker in your dataset (e.g., top 25th percentile by log2FC in your dataset to be annotated).
 
-For more information on tuning your markers a separate vignette is being developed and will be released **soon**
+For more information on tuning your markers please refer to the Auxiliary page found [here](https://github.com/neurogenetics/SAHA/wiki/4-Auxiliary-Functions)
 
 ```{r}
 #Tune Markers to top 100 by FC (db top 100, query top 25%-ile for demonstration)
