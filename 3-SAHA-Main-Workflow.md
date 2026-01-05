@@ -141,19 +141,7 @@ ann=Tune_Markers(ann = ann,method = "relative",method_value = 0.75,method_var = 
 By running Tune_Markers() you have lowered the median markers per cluster from 5043 to 100.
 By running Tune_Markers() you have lowered the median markers per cluster from 1174 to 134.
 
-![image](https://github.com/user-attachments/assets/49689ec9-bdb4-42e8-8800-f52e5b13ac12)
-
-SAHA provides two metrics—diversity and richness—that help you interpret the effects of your tuning parameters:
-
-- Diversity: Shannon Diversity Index (CITE) to identify high- or low- diversity clusters
-   - High Diversity: Clusters with diverse markers may contain many markers to various cell types
-   - Low Diversity: Clusters with low-diversity markers may be hard to annotate based on lack of unique identity
-   
-- Richness: Number of markers
-   - Many markers: Indicates your "Cluster-of-interest VS. ALL" calculation yielded many differences
-   - Few markers: Indicates your "Cluster-of-interest VS. ALL" calculation yieled not much different from every other cell
-   - Low markers in varfeat: Most clustering algorithms require the input of variable features (LINK) so if a cluster's markers do not contain many varfeats your dimensionality reduction and cluster identification it could indicate overclustering & debris- or ambient signals.
- 
+![image](https://github.com/user-attachments/assets/49689ec9-bdb4-42e8-8800-f52e5b13ac12) 
 
 ### **4. Marker-based**
 
