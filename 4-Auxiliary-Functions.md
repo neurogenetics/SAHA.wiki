@@ -14,8 +14,7 @@
 The RDS file used in this vignette can be found [here](https://github.com/neurogenetics/SAHA/wiki/1-Preparing-Seurat-Object-for-SAHA).
 
 ### **1. Marker Richness and Diversity**
-
-One way to investigate whether or not you made a decision is to investigate what we call "diversity" and "richness":
+SAHA provides two metrics—diversity and richness—that help you interpret the effects of your tuning parameters:
 
 - Diversity: Shannon Diversity Index (CITE) to identify high- or low- diversity clusters
    - High Diversity: Clusters with diverse markers may contain many markers to various cell types
