@@ -107,7 +107,7 @@ This step may take the user some time to determine the best annotations for your
 
 ```{r, fig.width=6, fig.height=7}
 ann=Run_Marker_Based(ann)
-ann=Create_MarkerBased_Custom(ann) 
+ann=Create_MarkerBased_Viz(ann) 
 ann@results$marker_based
 ```
 
