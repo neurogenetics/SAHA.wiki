@@ -4,11 +4,6 @@
 introduction here
 
 ## **Table of Contents** 
-- **Frequently Asked Questions**
-  - [1. Fill here]()
-  - [2. Fill here 2]()
-  - [2. Fill here 3]()
- 
 - **Common Errors**
   - [1. No Significant Marker-based Results](#1-No-Significant-Marker-based-Results)
   - [2. Low R-sq Marker-Free](#2-Low-R-sq-Marker-Free)
