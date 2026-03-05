@@ -6,13 +6,12 @@
 **Date:** 2024-11-14
 
 
-## Table of Contents # include a top up
+# Table of Contents # include a top up
 
 - [Custom Marked-Based Analysis](#Marker-Based-Analysis)
-  - [Formatting our Database](Formatting-our-Database)
+  - [Formatting our Database](#Formatting-our-Database)
   - [Creating SAHA Object](#creating-saha-object)
   - [SAHA Main Workflow](#SAHA-main-workflow)
-  - 
 - [Custom Marker-Free Analysis](#Marker-Free-Analysis)
 - [Study to Study: Combining Markers and AvgExp in Custom](#Study-To-Study) 
 
@@ -71,7 +70,7 @@ colnames(panglaodb_subset)[3] <- "cluster"
 panglaodb_subset$gene <- panglaodb_subset$SYMBOL
 ```
 
-## Creating SAHA object
+### Creating SAHA object
 [🔝 Return to Top](#top)
 
 After formatting the database of interest, we can compare our markers to the database.
