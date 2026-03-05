@@ -1,11 +1,5 @@
 <a id="top"></a>
 
-# SAHA: Custom Database Workflow
-
-**Authors:** Dom Acri, Richard Mustaklem, Liam Horan-Portelance  
-**Date:** 2026-03-05
-
-
 # Table of Contents # include a top up
 
 - [Custom Marked-Based Analysis](#Marker-Based-Analysis)
