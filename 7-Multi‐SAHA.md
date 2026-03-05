@@ -43,7 +43,8 @@ library(purrr)
 library(ComplexHeatmap)
 library(clustree)
 ```
-### 2. Defining your parameteres
+
+### 2. Defining your parameters
 [🔝 Return to Top](#top)
 ```{r,results="hide", message=FALSE}
 data_path <- "data/path" 
@@ -54,8 +55,19 @@ db_markers <- ISOCTX_Markers
 db_avgexp  <- ISOCTX_AvgExp
 resolutions <- seq(0.1, 1, 0.1) # Resolutions of interest (min, max, sequence)
 ```
+
 ### 3. Generating Multi-Resolution Seurat Clusters
 [🔝 Return to Top](#top)
+
+Section 3 takes a preprocessed Seurat object, reclusters it at multiple resolutions, and prepares inputs for SAHA. It first runs FindClusters() over a user-defined range of resolutions, saving both the updated metadata and full Seurat object. It then automatically detects the clustering column name pattern (e.g., RNA_snn_res.0.4), loops over each resolution, sets the corresponding clustering as the active identity, converts that state into SAHA input format (markers and average expression), and saves a separate .rds file per resolution for downstream SAHA annotation. Depending on the size of your data and how many resolutions you want to investigate, this step could take awhile. 
+
+Please note that if you have different clustering column prefixes that do not start with 'snn_res', you will need to change the 
+`res_col_example <- grep("snn_res", meta_cols, value = TRUE)[1]` line accordingly. 
+
+You can also change the output of SAHA. Your options are "Markers", "AvgExp", or "Both".
+
+Note: You do not need to re-run FindMarkers() for these datasets! Once completed, simply read in your SAHA object using readRDS() and call the markers using ann@query$Markers (Need to double check if this structure is correct or close-to correct).
+
 ```{r,results="hide", message=FALSE}
 # ==== 1. Read in your original Seurat object ====
 data <- readRDS(paste0(data_path, "IDOL_Annotated.rds")) # clustered rds (findnearestneighbors() + general pre-processing)
@@ -100,6 +112,10 @@ for (res in resolutions) {
 ```
 ### 4. Running SAHA Across Resolutions
 [🔝 Return to Top](#top)
+
+This section loops through each resolution's SAHA input files from Step 3 and performs complete SAHA annotation analysis. For each resolution, it loads the preprocessed data, creates SAHA objects for both marker-based (using marker gene specificity and logFC thresholds) and marker-free (correlation-based) analyses, runs automatic annotation combining both approaches, generates interactive HTML reports, and saves RDS objects with full results plus CSV files with auto-annotations. Adaptive marker tuning ensures robust performance across varying cluster granularities.
+
+Assuming you kept output = "Both", this code has been adapted for that specific output. If you want to change the output of Section 3, you will need to alter the for-loop below to suit your needs.
 ```{r,results="hide", message=FALSE}
 for (res in resolutions) {
   
@@ -159,6 +175,14 @@ for (res in resolutions) {
 ```
 ### 5. Exporting SAHA Visualizations
 [🔝 Return to Top](#top)
+
+Extracts marker-based dotplots and marker-free heatmaps from each resolution's SAHA RDS output and exports them to your `results_path`. Loops through all Step2_*_SAHA.rds files, pulls the ggplot dotplot (dotplot_all) and ComplexHeatmap object (heatmap). It will then save your resolution-specific filenames (Step2_0.4_markers_dotplot.png, Step2_0.4_markerfree_heatmap.png). 
+
+If interested, you can change the dimensions and the type of your results (pdf, png, etc) within the code block.
+
+This code assumes you have not moved the previous files or changed the results_path. If no files are being detected, please be sure the last step completed succesfully or you have not moved the files.
+
+
 ```{r,results="hide", message=FALSE}
 # Find all Step2 files
 rds_files <- list.files(results_path, pattern = "Step2_.*_SAHA\\.rds$", full.names = TRUE)
@@ -186,6 +210,11 @@ for (file in rds_files) {
 
 ### 6. Comparing Resolution Assignments With Clustree
 [🔝 Return to Top](#top)
+
+Generates Clustree visualizations comparing SAHA auto-annotations across resolutions to reveal cluster stability and hierarchy. Extracts all *_subtype (SAHA) and *_marker columns from cell metadata, creates separate dataframes, and renders high-resolution PNGs (_clustree_subtype.png, _clustree_marker.png) showing how cell assignments evolve from coarse to fine resolutions using the detected res_prefix. Visualizes resolution-dependent cluster splitting/merging patterns.
+
+This section may be buggy, specifically with `grep` line. Our advice is to be careful about changing column names from upstream as this pipeline is not generalized and is pretty exact when pulling column names. 
+
 ```{r,results="hide", message=FALSE}
 # Select all subtype columns in cell_metadata
 subtype_columns <- grep("_subtype$", colnames(cell_metadata), value = TRUE)
@@ -209,7 +238,7 @@ png(filename = paste0(results_path, "_clustree_marker.png"),width = 20,height = 
 clustree(marker_df, prefix = res_prefix, suffix = "_subtype")
 dev.off
 
-message("=== Step 4 completed successfully ===")
+message("=== SAHA Clustree completed successfully ===")
 ```
 
 ## Comparing Databases
