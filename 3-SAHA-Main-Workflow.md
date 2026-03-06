@@ -42,7 +42,7 @@ At least one pair must be present:
 - Markers (Marker-based SAHA)
 - AvgExp (Marker-free SAHA). 
 
-However, you may also load **both** in the same SAHA object.
+However, you may also load **both** pairs in the same SAHA object.
 
 **The "Database"**
 
