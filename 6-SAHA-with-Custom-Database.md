@@ -1,6 +1,6 @@
 <a id="top"></a>
 
-# Table of Contents # include a top up
+# Table of Contents 
 
 - [Custom Marked-Based Analysis](#Marker-Based-Analysis)
   - [Formatting our Database](#Formatting-our-Database)
