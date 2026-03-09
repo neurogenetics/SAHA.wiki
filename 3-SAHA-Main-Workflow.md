@@ -280,7 +280,7 @@ Generate_SAHA_Report(ann, auto = semi_auto, output_file = "your/file/name/or/pat
 ### **9. Exporting Annotations**
 [🔝 Return to Top](#top)
 
-To bring it full circle, here is a pipeline to use your newly annotated dataset and relabel your previous umap. 
+To bring it full circle, here is a manual pipeline to use your newly annotated dataset and relabel your previous umap. 
 
 ```{r, eval=FALSE}
 # Before Annotation
@@ -293,6 +293,15 @@ seurat_obj$SAHA_anno <- Idents(seurat_obj)
 DimPlot(seurat_obj, reduction = "umap", label = TRUE)
 ```
 
+If interested, we have also provided a one-line code that does the above (other than plotting). Please note this will create a new 'obj' so be careful if you don't want to overwrite your data. Specifically, it will rename your current ActiveIdents(). 
+```{r, eval=FALSE}
+# Before Annotation
+seurat_obj <- SAHA2Seurat(seurat_obj, anno_db = semi_auto, anno2meta = "SAHA_anno")
+# After Annotation
+DimPlot(seurat_obj, reduction = "umap") + 
+  guides(color = guide_legend(ncol = 1, override.aes = list(size = 2))) +
+  theme(legend.text = element_text(size = 7),legend.title = element_blank())
+```
 </div>
 
 
