@@ -12,13 +12,14 @@ introduction here
 - **Use Cases**
   - [1. Determing database from a Separate Study](#4-Determing-Database-from-a-Separate-Study)
   - [2. Creating database without Quantification](#5-Creating-Database-without-Quantification)
-  - [3. Query homogeneous cell type against a Diverse Database ](#6-placeholder)
+  - [3. Query homogeneous cell type against a Diverse Database](#6-Query-homogeneous-cell-type-against-a-Diverse-Database)
 </div>
 
 
 
 
 ### **1. No significant Marker-based results**
+[🔝 Return to Top](#top)
 
 Marker-based significance is determined by the number of marker genes present in each cluster and their overlap with a chosen reference database. Significance is calculated using Fisher’s Exact Test, which produces a p-value. This p-value is then compared against a threshold of 0.05 to determine whether an annotation for a given cluster is considered significant.
 
@@ -28,8 +29,9 @@ Another factor is the composition of the Allen Brain Cell Atlas, which is heavil
 
 For projects focused on glial or other non-neuronal cell types where marker-based annotation is less informative, alternative approaches may be more effective. These include supplying a custom reference database or using external enrichment tools such as Enrichr to support clearer cell-type identification.
 
-[🔝 Return to Top](#top)
 ### **2. Low R-sq Marker-Free**
+[🔝 Return to Top](#top)
+
 The marker-free annotation approach relies on correlation-based similarity between expression profiles of query clusters and reference cell types. Specifically, it computes pairwise correlations (by default, Pearson correlation) between normalized expression vectors from the query dataset and those from the reference database.
 
 A correlation value ranges from –1 to 1:
@@ -46,8 +48,9 @@ Additionally, marker-free approaches consider global expression patterns rather 
 
 Importantly, marker-free annotation does not apply a statistical significance threshold, meaning low correlation values are not explicitly filtered out. Instead, correlation scores should be interpreted comparatively, in conjunction with marker-based results, known marker gene expression, and clustering structure. Low R² values do not necessarily indicate an error in the analysis, but rather suggest that additional context or alternative annotation strategies may be required for confident cell-type assignment.
 
-[🔝 Return to Top](#top)
+
 ### **3. Missing data for auto annotate**
+[🔝 Return to Top](#top)
 
 The auto-annotation function compares the highest-scoring results from both the marker-free and marker-based analyses for each cluster. If the annotations from these two approaches agree, the shared label is assigned to the cluster and recorded in the best_match column.
 
@@ -55,18 +58,17 @@ If the annotations do not agree, the cluster is labeled as INCONCLUSIVE. This ou
 
 When auto$best_match is labeled as INCONCLUSIVE, the annotation for that cluster must be determined manually using additional context, such as known marker genes, clustering structure, or external reference datasets.
 
-
-[🔝 Return to Top](#top)
 ### **4. Determing Database from a Separate Study**
-
 [🔝 Return to Top](#top)
-### **5. Missing data for auto annotate**
 
-[🔝 Return to Top](#top)
-### **6. Missing data for auto annotate**
 
+### **5. Creating Database without Quantification**
 [🔝 Return to Top](#top)
-### **7. Missing data for auto annotate**
+
+
+### **6. Query homogeneous cell type against a Diverse Database**
+[🔝 Return to Top](#top)
+
 
 </div>
 
