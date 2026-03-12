@@ -11,7 +11,7 @@ All dependencies will be installed automatically with SAHA, but if any fail, you
 
 **Install development version from github using devtools**
 
-```{r, eval=FALSE}
+```{r}
 library(devtools)
 devtools::install_github("neurogenetics/SAHA")
 #Recommended optional download if you are going to use default databases:
@@ -43,15 +43,15 @@ query_AvgExp = read.csv("/PATH/to/test_avgexp.csv")
 
 We can run Quickstart() on our data, first viewing our marker-based analysis. 
 This type of SAHA analysis uses a marker-based annotation approach which outputs significantly enriched clusters with their corresponding cell type. In this example, we can see cluster 0 is strongly representing Oligodendrocytes within the Allen Brain Atlas database. Additionally, SAHA is also capable of performing a marker-free analysis, as shown below. 
-```{r, fig.width=7.5, fig.height=7}
-## Quickstart to Marker-based dotplot
+```{r}
+# Quickstart to Marker-based dotplot
 SAHA(query = query_Markers, db = CB_Markers,meta = meta, data_type = "Markers")
 ```
 
 The marker-free annotation approach identifies significantly enriched clusters and assigns their corresponding cell types. Unlike the marker-based method, which relies on Fisher’s exact test, the marker-free analysis uses Pearson’s correlation. Both approaches provide fast, intuitive ways to annotate clusters and highlight which cell types they are most likely to represent.
 
-```{r, fig.width=7, fig.height=7}
-#Quickstart to Marker-free heatmap
+```{r}
+# Quickstart to Marker-free heatmap
 SAHA(query = query_AvgExp, db = CB_AvgExp,meta = meta, data_type = "AvgExp")
 ```
 
