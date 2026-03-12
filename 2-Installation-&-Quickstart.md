@@ -34,8 +34,8 @@ _Note_: The SAHA team only recommends using this option for quick data explorati
 library(SAHA)
 library(SAHAdata) #required if using Allen Brain Cell (ABC) Atlas 
 data("ABC_meta")
-data("CB_Markers") #Allen Brain Cell (ABC) Atlas markers from cerebellum
-data("CB_AvgExp") #Allen Brain Cell (ABC) Atlas avgExp from cerebellum
+data("CB_Markers") #(ABC) Atlas markers from cerebellum
+data("CB_AvgExp") #(ABC) Atlas avgExp from cerebellum
 meta = ABC_meta
 query_Markers = read.csv("/PATH/to/test_markers.csv")
 query_AvgExp = read.csv("/PATH/to/test_avgexp.csv") 
