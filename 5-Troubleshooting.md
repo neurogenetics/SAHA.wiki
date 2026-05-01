@@ -60,15 +60,38 @@ When auto$best_match is labeled as INCONCLUSIVE, the annotation for that cluster
 
 ### **4. Determing Database from a Separate Study**
 [🔝 Return to Top](#top)
+If no markers or genes are identified, please confirm that your marker dataframes contain the columns and layout: 
+**Markers**
+```
+> glimpse(ISOCTX_Markers)
+Rows: 118,953
+Columns: 9
+$ p_val      <dbl> 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,…
+$ avg_log2FC <dbl> 2.8086552, 2.8079780, 1.7779169, 1.0683116, 0.7031805, 1.2970022, 1.6186265, 1.3877762, 1.8333375, 1.…
+$ pct.1      <dbl> 0.909, 0.784, 0.835, 0.812, 0.765, 0.876, 0.730, 0.701, 0.696, 0.930, 0.785, 0.828, 0.726, 0.759, 0.9…
+$ pct.2      <dbl> 0.275, 0.261, 0.338, 0.319, 0.287, 0.429, 0.286, 0.264, 0.269, 0.523, 0.394, 0.452, 0.361, 0.400, 0.5…
+$ p_val_adj  <dbl> 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,…
+$ cluster    <chr> "005 L5 IT CTX Glut", "005 L5 IT CTX Glut", "005 L5 IT CTX Glut", "005 L5 IT CTX Glut", "005 L5 IT CT…
+$ gene       <chr> "Il1rapl2", "Deptor", "Sulf2", "Trbc2", "Ptprm", "Tox", "Fras1", "Dkkl1", "Etv1", "St6galnac5", "Scub…
+```
+If you are calculating markers in python or another tool, please rename significance and FC columns as above. pct.1 and pct.2 are Seurat-specific reporting for cluster sensitivity (pct.1 = percent cells of interest expressing) and cluster specificity (pct.2 = percent cells not of interest expressing). If this is not a concern for you, please initialize your marker dataframe with `pct.1 = 1` and `pct.2 = 0`.
+**Average expression**
+```
+> glimpse(ISOCTX_AvgExp)
+Rows: 27,286
+Columns: 28
+$ RNA.g001.CLA.EPd.CTX.Car3.Glut <dbl> 261.75467647, 9.40316571, 37.53423449, 0.04497235, 0.10569378, 0.03140517, 0.0000…
+$ RNA.g002.IT.EP.CLA.Glut        <dbl> 562.96192979, 14.23092467, 83.18498321, 0.00000000, 0.39923266, 0.00000000, 0.000…
+$ RNA.g003.L5.6.IT.TPE.ENT.Glut  <dbl> 549.44599627, 20.58280390, 75.06979795, 0.05626525, 0.17901698, 0.00000000, 0.000…
 
-
+```
 ### **5. Creating Database without Quantification**
 [🔝 Return to Top](#top)
-
+It is possible to use a marker set with no significance or effect size. For these please use the instructions above and set `p_val = 0` and `log2FoldChange = 100`.
 
 ### **6. Query homogeneous cell type against a Diverse Database**
 [🔝 Return to Top](#top)
-
+The recommendation in this case is to only use marker-free SAHA as your study's design breaks the assumptions of using marker gene sets. 
 
 </div>
 
