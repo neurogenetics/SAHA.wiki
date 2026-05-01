@@ -6,8 +6,6 @@
   - [Formatting our Database](#Formatting-our-Database)
   - [Creating SAHA Object](#creating-saha-object)
   - [SAHA Main Workflow](#SAHA-main-workflow)
-- [Custom Marker-Free Analysis](#Marker-Free-Analysis)
-- [Study to Study: Combining Markers and AvgExp in Custom](#Study-To-Study) 
 
 If you haven't already installed SAHA and its dependencies, please refer to the [main SAHA Vignette](https://github.com/neurogenetics/SAHA/wiki/SAHA-Main-Workflow). 
 
@@ -148,9 +146,4 @@ ann@results$marker_based$dotplot_all
 
 Thank you for using SAHA and if you have any questions, please feel free to open an issue on neurogenetics/SAHA.
 
-# Marker Free Analysis
-[🔝 Return to Top](#top)
-
-# Study to Study
-[🔝 Return to Top](#top)
 </div>
