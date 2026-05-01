@@ -5,7 +5,6 @@
   <summary><strong>Table of Contents</strong></summary>
 
 - [Resolution Refinement](#resolution-refinement)
-- [Comparing Databases](#comparing-databases)
 
 
 </details>
@@ -241,13 +240,3 @@ dev.off
 message("=== SAHA Clustree completed successfully ===")
 ```
 
-## Comparing Databases
-
-```{r,results="hide", message=FALSE}
-```
-
-```{r,results="hide", message=FALSE}
-```
-
-```{r,results="hide", message=FALSE}
-```
