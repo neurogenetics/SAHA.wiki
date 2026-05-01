@@ -87,7 +87,7 @@ $ RNA.g003.L5.6.IT.TPE.ENT.Glut  <dbl> 549.44599627, 20.58280390, 75.06979795, 0
 ```
 ### **5. Creating Database without Quantification**
 [🔝 Return to Top](#top)
-It is possible to use a marker set with no significance or effect size. For these please use the instructions above and set `p_val = 0` and `log2FoldChange = 100`.
+It is possible to use a marker set with no significance or effect size. For these please use the instructions above and set `p_val = 0` and `log2FoldChange = 100`. Please see [Custom Database](https://github.com/neurogenetics/SAHA/wiki/6-SAHA-with-Custom-Database) page for more information.
 
 ### **6. Query homogeneous cell type against a Diverse Database**
 [🔝 Return to Top](#top)
