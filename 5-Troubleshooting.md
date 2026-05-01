@@ -1,7 +1,7 @@
 <a id="top"></a>
 
 # Trouble Shooting Vignette
-introduction here
+Several decisions prior to SAHA or hyperparameters can result in no significant SAHA annotations. One common example is during sub-clustering, if markers are determined from subclusters of one cell type (i.e. macrophages) and the database contains markers across an entire organ (i.e. heart) the markers that differentiate subtypes from each other will not be informative in a whole-organ database. Below are some common ways to troubleshoot annotation, if your problem is not listed please consider submitting a Issue on github and we may address by adding it to the list.
 
 ## **Table of Contents** 
 - **Common Errors**
