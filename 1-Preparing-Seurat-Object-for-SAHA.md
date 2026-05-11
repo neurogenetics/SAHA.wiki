@@ -6,7 +6,7 @@ This vignette uses a publicly available single-cell RNA sequencing dataset from 
 - Select "Output and supplemental files"
 - Select "Feature / cell matrix (filtered)"
 
-Once you've downloaded this data, you should have a folder inside your zipped file called "filtered_feature_bc_matrix". This folder will be used in the following vignette to create our Seurat Object. 
+Once you've downloaded this data, you should have a folder inside your zipped file called "filtered_feature_bc_matrix". This folder will be used in the following vignette to create our Seurat Object. For more information on Seurat Objects, see: https://satijalab.org/seurat/
 
 ## Creating our Seurat Object:
 For users who prefer a hands-on approach, we have provided a full pipeline below. The following code was used to format our data for the SAHA Main Workflow.
