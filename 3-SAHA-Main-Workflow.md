@@ -156,7 +156,13 @@ ann@results$marker_based$dotplot_all
 ```
 ![image](https://github.com/user-attachments/assets/983dffd7-36f0-4a09-a553-9e4e2f41e0a4)
 
-- All enrichments (significant, p < 0.05) and non-significant are plotted by default using the `call_SAHA_plots()` function shown above.
+- All enrichments (significant, p < 0.05) and non-significant are plotted by default using the `call_SAHA_plots()` function shown below.
+
+```{r}
+#Alternate way to generate the above plot
+call_SAHA_plots(ann, plot_type = "Marker-based",data_type = "Markers")
+
+```
 
 If a cluster has no significant enrichmnents please consult the [troubleshooting page](https://github.com/neurogenetics/SAHA/wiki/4-Troubleshooting).
 
