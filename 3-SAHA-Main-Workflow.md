@@ -235,8 +235,9 @@ auto
 
 ![image](https://github.com/user-attachments/assets/999c620b-7a16-4f9e-bebd-770d7ebc7df8)
 
-```{r, eval=FALSE}
-auto=AutoAnnotate(ann,data_type = "Both") 
+#### **Using Semi-Auto Annotation**
+
+```{r, eval=FALSE} 
 semi_auto=SemiAutoAnnotate(ann,data_type = "Both") # data_type must match with AutoAnnotate
 semi_auto=SemiAutoAnnotate(ann,data_type = "Both", existing = semi_auto)
 semi_auto
