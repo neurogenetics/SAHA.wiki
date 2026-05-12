@@ -237,7 +237,9 @@ auto
 
 #### **Using Semi-Auto Annotation**
 
-```{r, eval=FALSE} 
+```{r, eval=FALSE}
+auto=AutoAnnotate(ann,data_type = "Both")
+ 
 semi_auto=SemiAutoAnnotate(ann,data_type = "Both") # data_type must match with AutoAnnotate
 semi_auto=SemiAutoAnnotate(ann,data_type = "Both", existing = semi_auto)
 semi_auto
