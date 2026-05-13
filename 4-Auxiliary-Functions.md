@@ -64,7 +64,7 @@ Marker_Richness(ann,varfeat = varfeat)
 
 [🔝 Return to Top](#top)
 
-To some extent, self-similarity has already been determined in your dataset. However, over-interpreting distance in two dimensions (PCA,tSNE, UMAP) is heavily frowned upon for annotation (CITE CITE CITE). Remember that reduced dimensions are just that... reductions. They are randomly signed (+/-) and scaled to your data (-1 and 1 might be just as "far" as -100 and 100 given prior decisions concerning data processing). "Is cluster 1 and cluster 10 similar?", don't take a reduction... look at the **data**.
+To some extent, self-similarity has already been determined in your dataset. However, over-interpreting distance in two dimensions (PCA,tSNE, UMAP) is heavily frowned upon for annotation (CITE CITE CITE). Remember that reduced dimensions are just that... reductions. They are randomly signed (+/-) and scaled to your data (-1 and 1 might be just as "far" as -100 and 100 given prior decisions concerning data processing). "Are cluster 1 and cluster 10 similar?", don't take a reduction... look at the **data**.
 
 ```{r, fig.width=8, fig.height=6}
 ann=Initialize_Self_Similiarity(ann,slot = "Markers")
